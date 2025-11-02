@@ -1,0 +1,153 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import { Settings, Award } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
+import CustomIcon from './icons/CustomIcon';
+
+const getFeatures = (t: (key: string) => string) => [
+  {
+    iconName: "050-website", // Website/Web development icon
+    title: t("features.websiteCustomization.title") || "Website Customization",
+    description: t("features.websiteCustomization.description") || "Transform existing websites with modern designs, improved functionality, and better performance.",
+    gradient: "from-cosmic-pink-500 to-cosmic-orange-500"
+  },
+  {
+    iconName: "001-megaphone", // Marketing/promotion icon
+    title: t("features.socialMedia.title") || "Social Media Marketing", 
+    description: t("features.socialMedia.description") || "Strategic social media campaigns that build brand awareness and drive customer engagement.",
+    gradient: "from-cosmic-purple-500 to-cosmic-blue-500"
+  },
+  {
+    iconName: "030-programming", // Programming/development icon
+    title: t("features.customDev.title") || "Custom Development",
+    description: t("features.customDev.description") || "Tailored software solutions designed specifically for your business needs and requirements.",
+    gradient: "from-cosmic-cyan-400 to-cosmic-blue-500"
+  },
+  {
+    iconName: "013-data link", // API/data connection icon
+    title: t("features.apiIntegration.title") || "API Integration",
+    description: t("features.apiIntegration.description") || "Seamless third-party integrations and custom API development for enhanced functionality.",
+    gradient: "from-cosmic-magenta-500 to-cosmic-pink-500"
+  },
+  {
+    iconName: "009-design thinking", // AI/intelligence icon
+    title: t("features.aiIntegration.title") || "AI Integration",
+    description: t("features.aiIntegration.description") || "Intelligent AI solutions and chatbots that automate processes and enhance user experiences.",
+    gradient: "from-cosmic-pink-500 to-cosmic-orange-500"
+  },
+  {
+    iconName: "025-headphone", // Support/customer service icon
+    title: t("features.freeSupport.title") || "Free Support",
+    description: t("features.freeSupport.description") || "Comprehensive support and maintenance services to ensure your projects run smoothly 24/7.",
+    gradient: "from-cosmic-purple-500 to-cosmic-blue-500"
+  }
+];
+
+export default function Features() {
+  const { t } = useLanguage();
+  const features = getFeatures(t);
+  
+  return (
+    <section id="features" className="py-16 px-6">
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-5xl md:text-6xl font-black mb-6">
+            <span className="gradient-text-secondary">{t('features.title')}</span>
+          </h2>
+          <p className="text-xl text-white/70 max-w-3xl mx-auto">
+            {t('features.subtitle')}
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {features.map((feature, index) => (
+            <motion.div
+              key={feature.title}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.2, duration: 0.6 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -10, scale: 1.02 }}
+              className="glass rounded-3xl p-8 text-center group hover:shadow-2xl hover:shadow-white/10 transition-all duration-300"
+            >
+              <div className="mb-6 group-hover:scale-110 transition-transform duration-300">
+                <CustomIcon 
+                  name={feature.iconName} 
+                  className="w-16 h-16 mx-auto brightness-0 invert" 
+                />
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-white">
+                {feature.title}
+              </h3>
+              <p className="text-white/70 leading-relaxed">
+                {feature.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Feature Showcase Cards */}
+        <motion.div 
+          className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-12"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <div className="glass rounded-3xl p-12 group hover:scale-105 transition-all duration-300">
+            <div className="mb-6">
+              <Settings className="w-12 h-12" />
+            </div>
+            <h3 className="text-3xl font-bold mb-6 gradient-text-primary">
+              Full-Stack Solutions
+            </h3>
+            <p className="text-white/70 text-lg leading-relaxed mb-8">
+              Complete development lifecycle from concept to deployment, including maintenance and scaling support.
+            </p>
+            <ul className="space-y-3">
+              {['Custom Software Development', 'Cloud Infrastructure', 'Database Design', 'DevOps & Deployment'].map((item) => (
+                <li key={item} className="flex items-center text-white/80">
+                  <span className="text-cosmic-cyan-400 mr-3">✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="glass rounded-3xl p-12 group hover:scale-105 transition-all duration-300">
+            <div className="mb-6">
+              <Award className="w-12 h-12" />
+            </div>
+            <h3 className="text-3xl font-bold mb-6 gradient-text-secondary">
+              Proven Excellence
+            </h3>
+            <p className="text-white/70 text-lg leading-relaxed mb-8">
+              Award-winning development team with a track record of delivering successful projects for clients worldwide.
+            </p>
+            <div className="flex items-center justify-between text-center">
+              <div>
+                <div className="text-3xl font-bold gradient-text-primary">200+</div>
+                <div className="text-white/60">Projects</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold gradient-text-primary">98%</div>
+                <div className="text-white/60">Client Satisfaction</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold gradient-text-primary">5+ Years</div>
+                <div className="text-white/60">Experience</div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
