@@ -25,7 +25,7 @@ const translations = {
     'hero.subtitle': 'We create stunning websites and digital solutions that drive your business forward',
     'hero.ctaPrimary': 'Start Your Project',
     'hero.ctaSecondary': 'View Our Work',
-    'hero.experience': 'Years Experience',
+    'hero.experience': 'Experience',
     'hero.projects': 'Projects Completed',
     'hero.clients': 'Happy Clients',
     'hero.mobileApps': 'Mobile Apps',
@@ -72,9 +72,9 @@ const translations = {
     'services.viewAll': 'View All Services',
     
     // Stats Section
-    'stats.projects': 'Projects Completed',
+    'stats.projects': 'Projects',
     'stats.countries': 'Countries Served',
-    'stats.experience': 'Years Experience',
+    'stats.experience': 'Experience',
     'stats.satisfaction': 'Client Satisfaction',
     'stats.technologiesTitle': 'Technologies & Tools We Use',
     
@@ -905,9 +905,9 @@ const translations = {
     'services.viewAll': 'Ver Todos los Servicios',
     
     // Stats Section
-    'stats.projects': 'Proyectos Completados',
+    'stats.projects': 'Proyectos',
     'stats.countries': 'Países Atendidos',
-    'stats.experience': 'Años de Experiencia',
+    'stats.experience': 'Experiencia',
     'stats.satisfaction': 'Satisfacción del Cliente',
     'stats.technologiesTitle': 'Tecnologías y Herramientas que Usamos',
     

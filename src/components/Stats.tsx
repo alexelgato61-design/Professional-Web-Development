@@ -11,7 +11,7 @@ const getStats = (t: (key: string) => string) => [
   { number: 200, suffix: "+", label: t("stats.projects"), icon: Briefcase },
   { number: 150, suffix: "+", label: t("hero.clients"), icon: Users },
   { number: 98, suffix: "%", label: t("stats.satisfaction"), icon: Star },
-  { number: 6, suffix: "", label: t("hero.experience"), icon: BookOpen }
+  { number: 6, suffix: "Y", label: t("stats.experience"), icon: BookOpen }
 ];
 
 // Animated Counter Component
@@ -111,7 +111,7 @@ export default function Stats() {
             <span className="gradient-text-primary">{t('stats.title')}</span>
           </h2>
           
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
@@ -120,12 +120,12 @@ export default function Stats() {
                 transition={{ delay: index * 0.1, duration: 0.6 }}
                 viewport={{ once: true }}
                 whileHover={{ scale: 1.05 }}
-                className="text-center group"
+                className="text-center group glass rounded-2xl p-6 lg:p-8 border border-white/10 hover:border-cosmic-pink-500/30 transition-all duration-300"
               >
                 <div className="mb-4 group-hover:scale-110 transition-transform duration-300">
-                  <stat.icon className="w-12 h-12 mx-auto" />
+                  <stat.icon className="w-10 h-10 lg:w-12 lg:h-12 mx-auto text-cosmic-pink-500" />
                 </div>
-                <div className="text-4xl md:text-5xl font-black gradient-text-primary mb-2">
+                <div className="text-3xl lg:text-4xl xl:text-5xl font-black gradient-text-primary mb-2 leading-none">
                   <AnimatedCounter 
                     end={stat.number} 
                     suffix={stat.suffix}
@@ -133,7 +133,7 @@ export default function Stats() {
                     isVisible={isStatsVisible}
                   />
                 </div>
-                <div className="text-white/70 text-lg font-medium">
+                <div className="text-white/70 text-sm lg:text-base font-medium leading-tight">
                   {stat.label}
                 </div>
               </motion.div>

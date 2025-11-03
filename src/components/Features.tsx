@@ -2,8 +2,79 @@
 
 import { motion } from 'framer-motion';
 import { Settings, Award } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import CustomIcon from './icons/CustomIcon';
+
+// Animated Counter Component for Features Stats
+function AnimatedCounter({ 
+  value, 
+  delay = 0,
+  isVisible = false
+}: { 
+  value: string; 
+  delay?: number;
+  isVisible?: boolean;
+}) {
+  const [displayValue, setDisplayValue] = useState('0')
+  const [shouldStart, setShouldStart] = useState(false)
+
+  useEffect(() => {
+    if (!isVisible || shouldStart) return
+
+    // Start animation when visible with delay
+    const timer = setTimeout(() => {
+      setShouldStart(true)
+    }, delay)
+
+    return () => clearTimeout(timer)
+  }, [isVisible, delay, shouldStart])
+
+  useEffect(() => {
+    if (!shouldStart) return
+
+    // Extract numeric value and suffix/prefix
+    const numMatch = value.match(/(\d+(?:\.\d+)?)/)
+    const num = numMatch ? parseFloat(numMatch[1]) : 0
+    const prefix = value.substring(0, value.indexOf(numMatch?.[1] || ''))
+    const suffix = value.substring((value.indexOf(numMatch?.[1] || '') + (numMatch?.[1]?.length || 0)))
+
+    if (num === 0) {
+      setDisplayValue(value)
+      return
+    }
+
+    const duration = 2000
+    const startTime = Date.now()
+    
+    const animate = () => {
+      const elapsed = Date.now() - startTime
+      const progress = Math.min(elapsed / duration, 1)
+      
+      // Smooth easing
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4)
+      const currentValue = num * easeOutQuart
+      
+      // Format based on original value
+      let formattedValue: string
+      if (value.includes('.')) {
+        formattedValue = currentValue.toFixed(1)
+      } else {
+        formattedValue = Math.round(currentValue).toString()
+      }
+      
+      setDisplayValue(prefix + formattedValue + suffix)
+
+      if (progress < 1) {
+        requestAnimationFrame(animate)
+      }
+    }
+
+    requestAnimationFrame(animate)
+  }, [value, shouldStart])
+  
+  return <span>{displayValue}</span>
+}
 
 const getFeatures = (t: (key: string) => string) => [
   {
@@ -47,6 +118,26 @@ const getFeatures = (t: (key: string) => string) => [
 export default function Features() {
   const { t } = useLanguage();
   const features = getFeatures(t);
+  const [isStatsVisible, setIsStatsVisible] = useState(false);
+  const statsRef = useRef<HTMLDivElement>(null);
+
+  // Intersection observer for stats animation
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isStatsVisible) {
+          setIsStatsVisible(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (statsRef.current) {
+      observer.observe(statsRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isStatsVisible]);
   
   return (
     <section id="features" className="py-16 px-6">
@@ -131,18 +222,39 @@ export default function Features() {
             <p className="text-white/70 text-lg leading-relaxed mb-8">
               Award-winning development team with a track record of delivering successful projects for clients worldwide.
             </p>
-            <div className="flex items-center justify-between text-center">
-              <div>
-                <div className="text-3xl font-bold gradient-text-primary">200+</div>
-                <div className="text-white/60">Projects</div>
+            <div 
+              className="grid grid-cols-3 gap-4 sm:gap-6 md:gap-8 text-center"
+              ref={statsRef}
+            >
+              <div className="space-y-2">
+                <div className="text-2xl sm:text-3xl font-bold gradient-text-primary">
+                  <AnimatedCounter 
+                    value="200+"
+                    delay={0}
+                    isVisible={isStatsVisible}
+                  />
+                </div>
+                <div className="text-white/60 text-sm sm:text-base">Projects</div>
               </div>
-              <div>
-                <div className="text-3xl font-bold gradient-text-primary">98%</div>
-                <div className="text-white/60">Client Satisfaction</div>
+              <div className="space-y-2">
+                <div className="text-2xl sm:text-3xl font-bold gradient-text-primary">
+                  <AnimatedCounter 
+                    value="98%"
+                    delay={200}
+                    isVisible={isStatsVisible}
+                  />
+                </div>
+                <div className="text-white/60 text-sm sm:text-base leading-tight">Satisfied Clients</div>
               </div>
-              <div>
-                <div className="text-3xl font-bold gradient-text-primary">5+ Years</div>
-                <div className="text-white/60">Experience</div>
+              <div className="space-y-2">
+                <div className="text-2xl sm:text-3xl font-bold gradient-text-primary">
+                  <AnimatedCounter 
+                    value="6Y"
+                    delay={400}
+                    isVisible={isStatsVisible}
+                  />
+                </div>
+                <div className="text-white/60 text-sm sm:text-base">Experience</div>
               </div>
             </div>
           </div>

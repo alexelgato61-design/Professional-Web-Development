@@ -180,12 +180,9 @@ export default function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center"
+          className="pt-8 border-t border-white/10 flex flex-col items-center space-y-4"
         >
-          <div className="text-white/60 mb-4 md:mb-0">
-            © 2025 Paguinas Web. All rights reserved.
-          </div>
-          <div className="flex space-x-8">
+          <div className="flex flex-row items-center justify-center space-x-4 md:space-x-8">
             <a
               href="/privacy-policy"
               className="text-white/60 hover:text-white transition-colors duration-300 text-sm"
@@ -204,6 +201,9 @@ export default function Footer() {
             >
               Cookie Policy
             </a>
+          </div>
+          <div className="text-white/60 text-center text-sm">
+            © 2025 Paguinas Web. All rights reserved.
           </div>
         </motion.div>
 

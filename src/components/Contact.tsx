@@ -159,7 +159,7 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.6 }}
               viewport={{ once: true }}
-              className="mb-8"
+              className="mb-8 text-center lg:text-left"
             >
               <h4 className="text-xl font-bold text-white mb-4">{t('contact.whatsapp.title')}</h4>
               <a

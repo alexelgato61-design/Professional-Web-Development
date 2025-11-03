@@ -1,9 +1,80 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 import { ExternalLink, Monitor, Smartphone, ShoppingCart, Zap, Filter, ArrowRight } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
+
+// Animated Counter Component for Portfolio Stats
+function AnimatedCounter({ 
+  value, 
+  delay = 0,
+  isVisible = false
+}: { 
+  value: string; 
+  delay?: number;
+  isVisible?: boolean;
+}) {
+  const [displayValue, setDisplayValue] = useState('0')
+  const [shouldStart, setShouldStart] = useState(false)
+
+  useEffect(() => {
+    if (!isVisible || shouldStart) return
+
+    // Start animation when visible with delay
+    const timer = setTimeout(() => {
+      setShouldStart(true)
+    }, delay)
+
+    return () => clearTimeout(timer)
+  }, [isVisible, delay, shouldStart])
+
+  useEffect(() => {
+    if (!shouldStart) return
+
+    // Extract numeric value and suffix/prefix
+    const numMatch = value.match(/(\d+(?:\.\d+)?)/)
+    const num = numMatch ? parseFloat(numMatch[1]) : 0
+    const prefix = value.substring(0, value.indexOf(numMatch?.[1] || ''))
+    const suffix = value.substring((value.indexOf(numMatch?.[1] || '') + (numMatch?.[1]?.length || 0)))
+
+    if (num === 0) {
+      setDisplayValue(value)
+      return
+    }
+
+    const duration = 2000
+    const startTime = Date.now()
+    
+    const animate = () => {
+      const elapsed = Date.now() - startTime
+      const progress = Math.min(elapsed / duration, 1)
+      
+      // Smooth easing
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4)
+      const currentValue = num * easeOutQuart
+      
+      // Format based on original value
+      let formattedValue: string
+      if (value.includes('.')) {
+        formattedValue = currentValue.toFixed(1)
+      } else {
+        formattedValue = Math.round(currentValue).toString()
+      }
+      
+      setDisplayValue(prefix + formattedValue + suffix)
+
+      if (progress < 1) {
+        requestAnimationFrame(animate)
+      }
+    }
+
+    requestAnimationFrame(animate)
+  }, [value, shouldStart])
+  
+  return <span>{displayValue}</span>
+}
 
 const getPortfolioProjects = (t: (key: string) => string) => [
   {
@@ -11,7 +82,7 @@ const getPortfolioProjects = (t: (key: string) => string) => [
     titleKey: "project.construction.title",
     category: "Website",
     descriptionKey: "project.construction.description",
-    image: "/api/placeholder/1200/800",
+    image: "/Portfolio-Images/www.ateola.es.png",
     technologies: ["PHP", "JavaScript", "MySQL", "WordPress"],
     features: [
       t("project.construction.feature1"),
@@ -27,7 +98,7 @@ const getPortfolioProjects = (t: (key: string) => string) => [
     titleKey: "project.rentingRooms1.title",
     category: "Web App",
     descriptionKey: "project.rentingRooms1.description",
-    image: "/api/placeholder/1200/800",
+    image: "/Portfolio-Images/shahdappartement.com.png",
     technologies: ["React.js", "PostgreSQL", "Supabase", "Tailwind"],
     features: [
       t("project.rentingRooms1.feature1"),
@@ -43,7 +114,7 @@ const getPortfolioProjects = (t: (key: string) => string) => [
     titleKey: "project.moroccoPlatform.title",
     category: "Web App",
     descriptionKey: "project.moroccoPlatform.description",
-    image: "/api/placeholder/1200/800",
+    image: "/Portfolio-Images/mezgidatours.com.png",
     technologies: ["React.js", "PostgreSQL", "Supabase", "Tailwind"],
     features: [
       t("project.moroccoPlatform.feature1"),
@@ -59,7 +130,7 @@ const getPortfolioProjects = (t: (key: string) => string) => [
     titleKey: "project.honeyStore.title",
     category: "E-commerce",
     descriptionKey: "project.honeyStore.description",
-    image: "/api/placeholder/1200/800",
+    image: "/Portfolio-Images/bees.ma.png",
     technologies: ["PHP", "JavaScript", "MySQL", "WordPress"],
     features: [
       t("project.honeyStore.feature1"),
@@ -75,7 +146,7 @@ const getPortfolioProjects = (t: (key: string) => string) => [
     titleKey: "project.iptvPlatform.title",
     category: "E-commerce",
     descriptionKey: "project.iptvPlatform.description",
-    image: "/api/placeholder/1200/800",
+    image: "/Portfolio-Images/iptv-access.com.png",
     technologies: ["Next.js", "Tailwind", "MySQL", "Node.js"],
     features: [
       t("project.iptvPlatform.feature1"),
@@ -91,7 +162,7 @@ const getPortfolioProjects = (t: (key: string) => string) => [
     titleKey: "project.devPortfolio.title",
     category: "Mobile App",
     descriptionKey: "project.devPortfolio.description",
-    image: "/api/placeholder/1200/800",
+    image: "/Portfolio-Images/pod-services.online.png",
     technologies: ["Next.js", "Tailwind", "JavaScript", "Vite"],
     features: [
       t("project.devPortfolio.feature1"),
@@ -123,11 +194,40 @@ export default function Portfolio() {
   const { t, language } = useLanguage()
   const [selectedCategory, setSelectedCategory] = useState(t('portfolio.filterAll'))
   const [hoveredProject, setHoveredProject] = useState<number | null>(null)
+  const [visibleStats, setVisibleStats] = useState<Set<number>>(new Set())
+  const statsRefs = useRef<{ [key: number]: HTMLDivElement | null }>({})
 
   // Reset selected category to "All" when language changes
   useEffect(() => {
     setSelectedCategory(t('portfolio.filterAll'))
   }, [language, t])
+
+  // Intersection observer for stats animation
+  useEffect(() => {
+    const observers: IntersectionObserver[] = []
+    const projects = getPortfolioProjects(t)
+    
+    projects.forEach((project) => {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setVisibleStats(prev => new Set([...prev, project.id]))
+          }
+        },
+        { threshold: 0.3 }
+      )
+      
+      const element = statsRefs.current[project.id]
+      if (element) {
+        observer.observe(element)
+        observers.push(observer)
+      }
+    })
+
+    return () => {
+      observers.forEach(observer => observer.disconnect())
+    }
+  }, [t, language])
 
   const portfolioProjects = getPortfolioProjects(t)
   const categoryFilters = getCategoryFilters(t)
@@ -211,9 +311,15 @@ export default function Portfolio() {
                   <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:border-[#00d4ff]/50 transition-all duration-500 hover:shadow-2xl hover:shadow-[#00d4ff]/20">
                     {/* Project Image */}
                     <div className="relative aspect-video overflow-hidden">
-                      <div className="w-full h-full bg-gradient-to-br from-[#ff1b6b]/20 to-[#00d4ff]/20 flex items-center justify-center">
-                        <Icon className="w-16 h-16 text-white/50" />
-                      </div>
+                      <Image 
+                        src={project.image} 
+                        alt={t(project.titleKey)}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      />
+                      {/* Subtle overlay for better text readability */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
                       
                       {/* Overlay */}
                       <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent transition-opacity duration-300 ${
@@ -273,11 +379,20 @@ export default function Portfolio() {
                       </div>
 
                       {/* Stats */}
-                      <div className="border-t border-white/10 pt-4">
+                      <div 
+                        className="border-t border-white/10 pt-4"
+                        ref={(el) => { statsRefs.current[project.id] = el }}
+                      >
                         <div className="grid grid-cols-3 gap-2 text-center">
-                          {Object.entries(project.stats).map(([key, value]) => (
+                          {Object.entries(project.stats).map(([key, value], statIndex) => (
                             <div key={key}>
-                              <div className="text-lg font-bold text-[#00d4ff]">{value}</div>
+                              <div className="text-lg font-bold text-[#00d4ff]">
+                                <AnimatedCounter 
+                                  value={value}
+                                  delay={statIndex * 100}
+                                  isVisible={visibleStats.has(project.id)}
+                                />
+                              </div>
                               <div className="text-xs text-[#b8b4cf] capitalize">{key}</div>
                             </div>
                           ))}
