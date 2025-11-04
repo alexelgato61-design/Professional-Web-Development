@@ -50,10 +50,6 @@ export default function TermsOfService() {
           <p className="text-xl text-white/70 max-w-3xl mx-auto mb-8">
             {t('terms.subtitle')}
           </p>
-          <div className="text-white/60">
-            <p className="mb-2">{t('terms.lastUpdated')} November 1, 2025</p>
-            <p>{t('terms.effectiveDate')} November 1, 2025</p>
-          </div>
         </motion.div>
 
         {/* Introduction */}

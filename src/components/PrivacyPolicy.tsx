@@ -52,10 +52,6 @@ export default function PrivacyPolicy() {
           <p className="text-xl text-white/70 max-w-3xl mx-auto mb-8">
             {t('privacy.subtitle')}
           </p>
-          <div className="text-white/60">
-            <p className="mb-2">{t('privacy.lastUpdated')} November 1, 2025</p>
-            <p>{t('privacy.effectiveDate')} November 1, 2025</p>
-          </div>
         </motion.div>
 
         {/* Introduction */}

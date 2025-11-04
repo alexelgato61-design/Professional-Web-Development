@@ -73,16 +73,16 @@ export default function Footer() {
             <h4 className="text-xl font-bold text-white mb-6">{t('footer.services')}</h4>
             <ul className="space-y-3">
               {[
-                { name: 'Mobile App Development', href: '/services/mobile-app-development' },
-                { name: 'Web Development', href: '/services/web-development' },
-                { name: 'AI Chatbots', href: '/services/ai-chatbots' },
-                { name: 'API Integration', href: '/services/api-integration' },
-                { name: 'Social Media Marketing', href: '/services/social-media-marketing' },
-                { name: 'Digital Advertising', href: '/services/digital-advertising' }
+                { nameKey: 'footer.service.mobileApp', href: '/services/mobile-app-development' },
+                { nameKey: 'footer.service.webDev', href: '/services/web-development' },
+                { nameKey: 'footer.service.aiChatbots', href: '/services/ai-chatbots' },
+                { nameKey: 'footer.service.apiIntegration', href: '/services/api-integration' },
+                { nameKey: 'footer.service.socialMedia', href: '/services/social-media-marketing' },
+                { nameKey: 'footer.service.digitalAds', href: '/services/digital-advertising' }
               ].map((service) => (
-                <li key={service.name}>
+                <li key={service.nameKey}>
                   <a href={service.href} className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                    {service.name}
+                    {t(service.nameKey)}
                   </a>
                 </li>
               ))}
@@ -96,36 +96,36 @@ export default function Footer() {
             transition={{ delay: 0.2, duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h4 className="text-xl font-bold text-white mb-6">Solutions</h4>
+            <h4 className="text-xl font-bold text-white mb-6">{t('footer.solutions')}</h4>
             <ul className="space-y-3">
               <li>
                 <a href="/solutions/custom-development" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  Custom Development
+                  {t('footer.solution.customDev')}
                 </a>
               </li>
               <li>
                 <a href="/solutions/website-customization" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  Website Customization
+                  {t('footer.solution.websiteCustom')}
                 </a>
               </li>
               <li>
                 <a href="/solutions/ecommerce" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  E-commerce
+                  {t('footer.solution.ecommerce')}
                 </a>
               </li>
               <li>
                 <a href="/portfolio" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  Portfolio
+                  {t('footer.solution.portfolio')}
                 </a>
               </li>
               <li>
                 <a href="/solutions/business-apps" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  Business Apps
+                  {t('footer.solution.businessApps')}
                 </a>
               </li>
               <li>
                 <a href="/contact" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  Consultation
+                  {t('footer.solution.consultation')}
                 </a>
               </li>
             </ul>
@@ -138,36 +138,36 @@ export default function Footer() {
             transition={{ delay: 0.3, duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h4 className="text-xl font-bold text-white mb-6">Support</h4>
+            <h4 className="text-xl font-bold text-white mb-6">{t('footer.support')}</h4>
             <ul className="space-y-3">
               <li>
                 <a href="/contact" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  Help Center
+                  {t('footer.support.helpCenter')}
                 </a>
               </li>
               <li>
                 <a href="/contact" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  Contact Us
+                  {t('footer.support.contactUs')}
                 </a>
               </li>
               <li>
                 <a href="/contact" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  Get Quote
+                  {t('footer.support.getQuote')}
                 </a>
               </li>
               <li>
                 <a href="/faq" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  FAQ
+                  {t('footer.support.faq')}
                 </a>
               </li>
               <li>
                 <a href="/our-technologies" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  Our Technologies
+                  {t('footer.support.technologies')}
                 </a>
               </li>
               <li>
                 <a href="/consultation" className="text-white/70 hover:text-white hover:gradient-text-primary transition-colors duration-300">
-                  Consultation
+                  {t('footer.support.consultation')}
                 </a>
               </li>
             </ul>
@@ -187,23 +187,23 @@ export default function Footer() {
               href="/privacy-policy"
               className="text-white/60 hover:text-white transition-colors duration-300 text-sm"
             >
-              Privacy Policy
+              {t('footer.privacy')}
             </a>
             <a
               href="/terms-of-service"
               className="text-white/60 hover:text-white transition-colors duration-300 text-sm"
             >
-              Terms of Service
+              {t('footer.terms')}
             </a>
             <a
               href="/cookie-policy"
               className="text-white/60 hover:text-white transition-colors duration-300 text-sm"
             >
-              Cookie Policy
+              {t('footer.cookies')}
             </a>
           </div>
           <div className="text-white/60 text-center text-sm">
-            © 2025 Paguinas Web. All rights reserved.
+            © 2025 Paguinas Web. {t('footer.rights')}
           </div>
         </motion.div>
 

@@ -244,7 +244,7 @@ export default function CustomDevelopment() {
                 className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 rounded-full text-white font-bold text-lg hover:scale-105 transform transition-all duration-300 shadow-lg hover:shadow-cosmic-pink-500/25"
               >
                 <Rocket className="w-6 h-6 mr-3" />
-                Start Your Custom Project
+                Contact us
               </a>
             </motion.div>
           </div>

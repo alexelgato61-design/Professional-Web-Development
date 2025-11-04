@@ -227,6 +227,7 @@ const translations = {
     'contact.whatsapp.button': 'Chat on WhatsApp',
     'contact.form.title': 'Start Your Project',
     'contact.form.success': 'Thank you! We\'ll get back to you within 24 hours.',
+    'contact.form.error': 'Sorry, there was an error sending your message. Please try again.',
     'contact.form.name.label': 'Full Name *',
     'contact.form.name.placeholder': 'Your full name',
     'contact.form.email.label': 'Email Address *',
@@ -272,6 +273,32 @@ const translations = {
     'footer.followUs': 'Follow Us',
     'footer.rights': 'All rights reserved.',
     'footer.servicesList': ['Mobile App Development', 'Web Development', 'AI Chatbots', 'API Integration', 'Social Media Marketing', 'Digital Advertising'],
+    
+    // Footer Services
+    'footer.service.mobileApp': 'Mobile App Development',
+    'footer.service.webDev': 'Web Development',
+    'footer.service.aiChatbots': 'AI Chatbots',
+    'footer.service.apiIntegration': 'API Integration',
+    'footer.service.socialMedia': 'Social Media Marketing',
+    'footer.service.digitalAds': 'Digital Advertising',
+    
+    // Footer Solutions
+    'footer.solutions': 'Solutions',
+    'footer.solution.customDev': 'Custom Development',
+    'footer.solution.websiteCustom': 'Website Customization',
+    'footer.solution.ecommerce': 'E-commerce',
+    'footer.solution.portfolio': 'Portfolio',
+    'footer.solution.businessApps': 'Business Apps',
+    'footer.solution.consultation': 'Consultation',
+    
+    // Footer Support
+    'footer.support': 'Support',
+    'footer.support.helpCenter': 'Help Center',
+    'footer.support.contactUs': 'Contact Us',
+    'footer.support.getQuote': 'Get Quote',
+    'footer.support.faq': 'FAQ',
+    'footer.support.technologies': 'Our Technologies',
+    'footer.support.consultation': 'Consultation',
     
     // Project Details
     'project.construction.title': 'Construction Company Website',
@@ -739,7 +766,7 @@ const translations = {
     'customDev.hero.title': 'Custom',
     'customDev.hero.titleHighlight': 'Development',
     'customDev.hero.subtitle': 'We don\'t just code - we craft digital magic! Every line of code is written with love, creativity, and a sprinkle of innovation to bring your wildest ideas to life.',
-    'customDev.hero.ctaPrimary': 'Contact Us',
+    'customDev.hero.ctaPrimary': 'Contact us',
     'customDev.hero.ctaSecondary': 'See Our Magic in Action',
     'customDev.features.title': 'Why Our',
     'customDev.features.titleHighlight': 'Custom Code',
@@ -751,7 +778,7 @@ const translations = {
     'customDev.cta.title': 'Ready to Create',
     'customDev.cta.titleHighlight': 'Something Epic',
     'customDev.cta.subtitle': 'Let\'s turn your idea into a digital masterpiece that\'ll make your competitors go "Wait, how did they do that?!"',
-    'customDev.cta.button': 'Contact Us',
+    'customDev.cta.button': 'Contact us',
 
     // E-commerce Page
     'ecommerce.hero.title': 'E-commerce',
@@ -768,9 +795,9 @@ const translations = {
     'ecommerce.stats.sales': 'Average sales increase',
     'ecommerce.stats.conversion': 'Higher conversion rates',
     'ecommerce.stats.satisfaction': 'Customer satisfaction',
-    'ecommerce.cta.title': 'Ready to Start',
-    'ecommerce.cta.titleHighlight': 'Selling Like Crazy',
-    'ecommerce.cta.subtitle': 'Let\'s build you an online store so amazing, your customers will think they\'ve found shopping heaven!',
+    'ecommerce.cta.title': 'Ready to Turn Browsers into',
+    'ecommerce.cta.titleHighlight': 'Buyers',
+    'ecommerce.cta.subtitle': 'Stop dreaming about your online empire and start building it! Your customers are out there, credit cards ready. Let\'s capture those sales!',
     'ecommerce.cta.button': 'Contact Us',
     
     // Website Customization Page
@@ -1060,6 +1087,7 @@ const translations = {
     'contact.whatsapp.button': 'Chatear en WhatsApp',
     'contact.form.title': 'Comienza Tu Proyecto',
     'contact.form.success': '¡Gracias! Te responderemos dentro de 24 horas.',
+    'contact.form.error': 'Lo sentimos, hubo un error al enviar tu mensaje. Por favor, inténtalo de nuevo.',
     'contact.form.name.label': 'Nombre Completo *',
     'contact.form.name.placeholder': 'Tu nombre completo',
     'contact.form.email.label': 'Dirección de Email *',
@@ -1103,6 +1131,32 @@ const translations = {
     'footer.followUs': 'Síguenos',
     'footer.rights': 'Todos los derechos reservados.',
     'footer.servicesList': ['Desarrollo de Apps Móviles', 'Desarrollo Web', 'Chatbots IA', 'Integración API', 'Marketing en Redes Sociales', 'Publicidad Digital'],
+    
+    // Footer Services - Spanish
+    'footer.service.mobileApp': 'Desarrollo de Apps Móviles',
+    'footer.service.webDev': 'Desarrollo Web',
+    'footer.service.aiChatbots': 'Chatbots IA',
+    'footer.service.apiIntegration': 'Integración API',
+    'footer.service.socialMedia': 'Marketing en Redes Sociales',
+    'footer.service.digitalAds': 'Publicidad Digital',
+    
+    // Footer Solutions - Spanish
+    'footer.solutions': 'Soluciones',
+    'footer.solution.customDev': 'Desarrollo Personalizado',
+    'footer.solution.websiteCustom': 'Personalización de Sitios Web',
+    'footer.solution.ecommerce': 'E-commerce',
+    'footer.solution.portfolio': 'Portfolio',
+    'footer.solution.businessApps': 'Apps Empresariales',
+    'footer.solution.consultation': 'Consultoría',
+    
+    // Footer Support - Spanish
+    'footer.support': 'Soporte',
+    'footer.support.helpCenter': 'Centro de Ayuda',
+    'footer.support.contactUs': 'Contáctanos',
+    'footer.support.getQuote': 'Cotizar',
+    'footer.support.faq': 'Preguntas Frecuentes',
+    'footer.support.technologies': 'Nuestras Tecnologías',
+    'footer.support.consultation': 'Consultoría',
     
     // Project Details
     'project.techstore.title': 'TechStore E-commerce',
@@ -1635,9 +1689,9 @@ const translations = {
     'ecommerce.stats.sales': 'Aumento promedio de ventas',
     'ecommerce.stats.conversion': 'Tasas de conversión más altas',
     'ecommerce.stats.satisfaction': 'Satisfacción del cliente',
-    'ecommerce.cta.title': 'Listo para Empezar a',
-    'ecommerce.cta.titleHighlight': 'Vender Como Loco',
-    'ecommerce.cta.subtitle': '¡Construyamos una tienda online tan increíble que tus clientes pensarán que encontraron el paraíso de las compras!',
+    'ecommerce.cta.title': 'Listo para Convertir Navegadores en',
+    'ecommerce.cta.titleHighlight': 'Compradores',
+    'ecommerce.cta.subtitle': '¡Deja de soñar con tu imperio online y empieza a construirlo! Tus clientes están ahí fuera, con tarjetas de crédito listas. ¡Capturemos esas ventas!',
     'ecommerce.cta.button': 'Contáctanos',
     
     // Website Customization Page - Spanish

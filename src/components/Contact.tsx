@@ -40,24 +40,44 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitStatus('idle');
     
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitStatus('success');
-      // Reset form after successful submission
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        service: '',
-        customService: '',
-        message: ''
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
       });
-      
-      // Reset success message after 5 seconds
+
+      if (response.ok) {
+        setSubmitStatus('success');
+        // Reset form after successful submission
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          service: '',
+          customService: '',
+          message: ''
+        });
+        
+        // Reset success message after 8 seconds
+        setTimeout(() => setSubmitStatus('idle'), 8000);
+      } else {
+        setSubmitStatus('error');
+        // Reset error message after 5 seconds
+        setTimeout(() => setSubmitStatus('idle'), 5000);
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      setSubmitStatus('error');
+      // Reset error message after 5 seconds
       setTimeout(() => setSubmitStatus('idle'), 5000);
-    }, 2000);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const contactInfo = [
@@ -202,6 +222,20 @@ export default function Contact() {
                 <CheckCircle className="w-6 h-6 text-green-400" />
                 <span className="text-green-400 font-medium">
                   {t('contact.form.success')}
+                </span>
+              </motion.div>
+            )}
+
+            {/* Error Message */}
+            {submitStatus === 'error' && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-red-600/20 border border-red-600/30 rounded-xl p-4 mb-6 flex items-center space-x-3"
+              >
+                <AlertCircle className="w-6 h-6 text-red-400" />
+                <span className="text-red-400 font-medium">
+                  {t('contact.form.error')}
                 </span>
               </motion.div>
             )}

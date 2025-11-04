@@ -1,19 +1,21 @@
+import { Metadata } from 'next';
 import Navigation from '../../components/Navigation'
 import Portfolio from '../../components/Portfolio'
 import Footer from '../../components/Footer'
+import StructuredData from '../../components/StructuredData';
+import { generateMetadata } from '../../lib/seo';
 
-export const metadata = {
-  title: 'Portfolio - Paguinas Web | Our Featured Projects',
-  description: 'Discover our portfolio of successful projects. Professional websites, e-commerce, web applications and digital solutions that have transformed businesses.',
-  keywords: 'web portfolio, completed projects, professional websites, web development, success stories',
-}
+export const metadata: Metadata = generateMetadata('portfolio');
 
 export default function PortfolioPage() {
   return (
-    <div className="min-h-screen">
-      <Navigation />
-      <Portfolio />
-      <Footer />
-    </div>
+    <>
+      <StructuredData pageKey="portfolio" />
+      <div className="min-h-screen">
+        <Navigation />
+        <Portfolio />
+        <Footer />
+      </div>
+    </>
   )
 }

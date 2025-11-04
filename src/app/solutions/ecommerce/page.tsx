@@ -337,18 +337,17 @@ export default function Ecommerce() {
               className="glass rounded-3xl p-12"
             >
               <h2 className="text-4xl md:text-5xl font-black mb-6">
-                Ready to Turn Browsers into <span className="gradient-text-primary">Buyers</span>?
+                {t('ecommerce.cta.title')} <span className="gradient-text-primary">{t('ecommerce.cta.titleHighlight')}</span>?
               </h2>
               <p className="text-xl text-white/70 mb-8">
-                Stop dreaming about your online empire and start building it! 
-                Your customers are out there, credit cards ready. Let's capture those sales!
+                {t('ecommerce.cta.subtitle')}
               </p>
               <a
                 href="/contact"
                 className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 rounded-full text-white font-bold text-lg hover:scale-105 transform transition-all duration-300 shadow-lg hover:shadow-cosmic-pink-500/25"
               >
                 <ShoppingCart className="w-6 h-6 mr-3" />
-                Launch My E-commerce Store
+                {t('ecommerce.cta.button')}
               </a>
             </motion.div>
           </div>
