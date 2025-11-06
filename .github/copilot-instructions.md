@@ -1,66 +1,53 @@
-# Copilot Instructions for Cosmic-Themed Landing Page
+## Copilot instructions — Cosmic landing (concise)
 
-## Project Overview
-This is a modern, immersive Next.js landing page featuring a dark cosmic theme with vibrant gradients, glassmorphism effects, and premium tech-forward design. Built with TypeScript, Tailwind CSS, and Framer Motion.
+Short: this is a Next.js App Router website (TypeScript + Tailwind + Framer Motion). Use the notes below to be productive immediately.
 
-## Tech Stack
-- **Framework**: Next.js 14+ with App Router
-- **Language**: TypeScript for type safety
-- **Styling**: Tailwind CSS with custom gradients and glassmorphism
-- **Animations**: Framer Motion for smooth interactions
-- **Target**: Modern browsers with CSS Grid/Flexbox support
+1) Quick commands
+- Start dev server: npm run dev
+- Build: npm run build
+- Start prod (after build): npm run start
+- Lint: npm run lint
 
-## Design System
-### Color Palette
-- **Background**: Deep navy/dark purple (#1a1333, #0f0b1f, #1e1537)
-- **Primary Gradient**: Pink to orange (#ff1b6b → #ff8c42)
-- **Secondary Gradient**: Purple to blue (#6c5ce7 → #00b4d8)
-- **Accent**: Bright cyan (#00ffff, #00d4ff)
-- **Text**: White (#ffffff) for headings, light gray (#b8b4cf) for body
+2) High-level architecture
+- Next.js App Router under `src/app` — routes use layout.tsx / page.tsx pattern.
+- UI lives in `src/components` (stateless and client components). Many components opt into client behavior with a top-line 'use client'.
+- Global data/utilities in `src/lib` (see `seo.ts`, `structured-data.ts`).
+- Translations are implemented in `src/contexts/LanguageContext.tsx` — the `t(key)` function maps keys to English/Spanish strings. Update that file to change copy or add keys.
+- Server-side API route: `src/app/api/contact/route.ts` — uses Nodemailer (see package.json dependency).
+- Static assets (images/icons) are in `public/` (e.g., `public/Portfolio-Images`). Use `next/image` with these paths.
 
-### Components
-- **Cards**: Glassmorphism with backdrop-blur(20px), rounded-2xl, semi-transparent backgrounds
-- **Buttons**: Gradient backgrounds, hover lift effects, smooth transitions
-- **Typography**: Bold headings (700-900 weight), tight letter spacing, gradient text effects
+3) Conventions & patterns to follow
+- Client vs server: components using state, effects or browser-only APIs must include 'use client' (examples: `src/components/Portfolio.tsx`, `Testimonials.tsx`).
+- Animations: use `framer-motion` for entry/hover transitions (consistent across components). Keep transitions small and GPU-friendly.
+- Styling: Tailwind v4 and `globals.css` in `src/app`; prefer utility classes over custom CSS unless necessary.
+- i18n: simple in-file translation object in `LanguageContext.tsx`. To add languages or keys, edit the `translations` object and ensure keys are used via `t('...')` in components.
+- Images: use `next/image` `fill`/`sizes` patterns seen in `Portfolio.tsx` to preserve layout shifts and optimize delivery.
+- IntersectionObserver is used for scroll-triggered animations/stats (see `Portfolio.tsx` stats observer). Follow that pattern for new on-scroll effects.
 
-## File Structure
-```
-src/
-├── app/                 # Next.js App Router
-├── components/          # Reusable UI components
-│   ├── ui/             # Base UI components (Button, Card, etc.)
-│   └── sections/       # Page sections (Hero, Features, etc.)
-├── lib/                # Utility functions and constants
-└── styles/             # Global styles and Tailwind config
-```
+4) Integration points & gotchas
+- Contact route uses `nodemailer` — ensure environment variables for SMTP are set in deployment when testing email sending.
+- No unit tests present by default. Linting can be run with `npm run lint`.
 
-## Key Components to Implement
-- **Homepage**: Company overview, value proposition, call-to-action
-- **Services**: Detailed service offerings with clear descriptions
-- **Portfolio**: Showcase of projects and case studies
-- **About/Team**: Company story and team member profiles
-- **Contact**: Multiple contact methods and inquiry forms
-- **Blog** (optional): Technical articles and company updates
+5) Debugging front-end console errors you reported
+- Errors like “Uncaught ReferenceError: _0x17ef94 is not defined” or “contentScript.js:1 Uncaught SyntaxError: Cannot use import statement outside a module” typically originate from browser extensions or injected VM scripts — not from Next.js source files. How to confirm:
+	- Open DevTools → Sources and inspect the origin of the VMxxx or contentScript.js entry (top-left shows the file's origin). If it belongs to an extension (chrome-extension://) it is external.
+	- Reproduce in an incognito window with extensions disabled (or disable extensions temporarily). If errors disappear, they were injected by an extension.
+	- If you still see `Cannot use import statement outside a module` for a file served by your app, search `public/` for raw .js files containing `import` (this project does not ship such files by default).
 
-## Performance & SEO Considerations
-- Optimize images and assets for web delivery
-- Implement proper meta tags and structured data
-- Use semantic HTML for better accessibility and SEO
-- Minimize bundle sizes and implement code splitting where appropriate
-- Ensure fast loading times across all devices
+6) Files to open first (examples)
+- `src/contexts/LanguageContext.tsx` — central translations & `useLanguage()` hook
+- `src/components/Portfolio.tsx` — shows IntersectionObserver + animated counters + `next/image` usage
+- `src/app/api/contact/route.ts` — server route (email handling)
+- `src/lib/seo.ts` and `src/lib/structured-data.ts` — SEO helpers used in layouts
+- `tailwind.config.ts`, `postcss.config.mjs`, `next.config.ts` — build and tooling configs
 
-## Content Strategy
-- Professional tone that builds trust and credibility
-- Clear value propositions for different service areas
-- Technical expertise demonstrations without overwhelming non-technical visitors
-- Strong calls-to-action throughout the site
+7) Small actionable rules for code changes
+- Preserve 'use client' lines when converting a component to client behavior.
+- Add translation keys only in `LanguageContext.tsx` and reference them via `t('key.path')` in components.
+- Keep animations in framer-motion and avoid heavyweight libraries that increase bundle size.
 
-## Integration Points
-- Contact forms should integrate with email/CRM systems
-- Portfolio items should be easily updatable
-- Social media integration for company profiles
-- Analytics tracking for performance monitoring
+If you want, I can:
+- add quick developer checks to the repo (small script to detect raw import statements in public/) or
+- run the dev build and smoke-test the contact API locally and report any errors.
 
----
-
-*Note: This file will be updated as the project structure and specific technologies are determined. Current instructions provide general guidance for a professional coding company website.*
+Please tell me which follow-up you prefer or if you'd like extra examples added to this file.

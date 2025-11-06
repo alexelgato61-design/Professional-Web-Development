@@ -160,12 +160,12 @@ export default function Contact() {
                   className="glass rounded-2xl p-6 hover:shadow-xl hover:shadow-white/10 transition-all duration-300"
                 >
                   <div className="flex items-start space-x-4">
-                    <div className="bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 p-3 rounded-xl">
+                    <div className="bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 p-3 rounded-xl flex-shrink-0">
                       <info.icon className="w-6 h-6 text-white" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <h4 className="font-bold text-white mb-1">{t(info.titleKey)}</h4>
-                      <p className="text-cosmic-cyan-400 font-medium mb-1">{t(info.detailKey)}</p>
+                      <p className="text-cosmic-cyan-400 font-medium mb-1 break-words text-sm sm:text-base">{t(info.detailKey)}</p>
                       <p className="text-white/60 text-sm">{t(info.descriptionKey)}</p>
                     </div>
                   </div>
@@ -183,7 +183,7 @@ export default function Contact() {
             >
               <h4 className="text-xl font-bold text-white mb-4">{t('contact.whatsapp.title')}</h4>
               <a
-                href="https://wa.me/1234567890?text=Hello%20Paguinas%20Web!%20I'm%20interested%20in%20your%20web%20development%20services."
+                href="https://wa.me/34692627460?text=Hello%20Paguinas%20Web!%20I'm%20interested%20in%20your%20web%20development%20services."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center space-x-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 px-8 py-4 rounded-full text-white font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-green-500/40 group"

@@ -186,14 +186,14 @@ export const seoConfig = {
   company: {
     name: 'Paguinas Web',
     description: 'Expert web development company specializing in custom websites, e-commerce platforms, mobile applications, and digital transformation solutions using React, Next.js, PHP, and modern technologies',
-    email: 'info@paguinas-web.com',
-    phone: '+1 (555) 123-4567',
+    email: 'Administracion@paguinasweb.com',
+    phone: '+34 692 627 460',
     address: {
-      street: '123 Tech Street',
-      city: 'Digital City',
-      state: 'Innovation State',
-      zipCode: '12345',
-      country: 'Technology Country'
+      street: 'Calle Manceberia',
+      city: 'Orihuela',
+      state: 'Alicante',
+      zipCode: '',
+      country: 'Spain'
     },
     social: {
       twitter: '@paguinasweb',
