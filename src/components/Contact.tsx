@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { 
   Mail, 
   Phone, 
@@ -43,33 +44,37 @@ export default function Contact() {
     setSubmitStatus('idle');
     
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
+      // Prepare template params for EmailJS
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        phone: formData.phone,
+        service: formData.service === t('contact.form.service.others') ? formData.customService : formData.service,
+        message: formData.message,
+        to_email: 'Administracion@paguinasweb.com', // Your admin email
+      };
 
-      if (response.ok) {
-        setSubmitStatus('success');
-        // Reset form after successful submission
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          service: '',
-          customService: '',
-          message: ''
-        });
-        
-        // Reset success message after 8 seconds
-        setTimeout(() => setSubmitStatus('idle'), 8000);
-      } else {
-        setSubmitStatus('error');
-        // Reset error message after 5 seconds
-        setTimeout(() => setSubmitStatus('idle'), 5000);
-      }
+      // Send email using EmailJS
+      await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_pcyq1d5',
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_z6hxe19',
+        templateParams,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || '3WDsY9TsNV6Ypabpy'
+      );
+
+      setSubmitStatus('success');
+      // Reset form after successful submission
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        service: '',
+        customService: '',
+        message: ''
+      });
+      
+      // Reset success message after 8 seconds
+      setTimeout(() => setSubmitStatus('idle'), 8000);
     } catch (error) {
       console.error('Error submitting form:', error);
       setSubmitStatus('error');
