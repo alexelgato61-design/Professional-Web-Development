@@ -192,7 +192,7 @@ export default function AIChatbots() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[
                 {
-                  iconName: "009-artificial intelligence",
+                  iconName: "023-natural language processing",
                   titleKey: "aiChatbots.feature.nlp.title",
                   descriptionKey: "aiChatbots.feature.nlp.description",
                   color: "from-blue-400 to-cyan-500"
@@ -216,7 +216,7 @@ export default function AIChatbots() {
                   color: "from-yellow-400 to-orange-500"
                 },
                 {
-                  iconName: "045-speech synthesis",
+                  iconName: "026-communication",
                   titleKey: "aiChatbots.feature.multichannel.title",
                   descriptionKey: "aiChatbots.feature.multichannel.description",
                   color: "from-red-400 to-pink-500"

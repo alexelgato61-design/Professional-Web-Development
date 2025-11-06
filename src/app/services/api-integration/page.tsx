@@ -201,7 +201,7 @@ export default function APIIntegration() {
                   color: "from-green-400 to-teal-500"
                 },
                 {
-                  iconName: "041-web development",
+                  iconName: "030-programming",
                   titleKey: "apiIntegration.feature.customApi.title",
                   descriptionKey: "apiIntegration.feature.customApi.description",
                   color: "from-purple-400 to-pink-500"

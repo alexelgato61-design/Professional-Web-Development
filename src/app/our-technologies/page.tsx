@@ -1,16 +1,103 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Search, Code, Database, Globe, Smartphone, Cloud, Settings, TrendingUp } from 'lucide-react';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import { useLanguage } from '../../contexts/LanguageContext';
 
+// Animated Counter Component
+function AnimatedCounter({ 
+  end, 
+  suffix = "",
+  prefix = "",
+  delay = 0,
+  isVisible = false
+}: { 
+  end: number; 
+  suffix?: string;
+  prefix?: string;
+  delay?: number;
+  isVisible?: boolean;
+}) {
+  const [count, setCount] = useState(0);
+  const [shouldStart, setShouldStart] = useState(false);
+
+  useEffect(() => {
+    if (!isVisible || shouldStart) return;
+
+    // Start animation when visible with delay
+    const timer = setTimeout(() => {
+      setShouldStart(true);
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [isVisible, delay, shouldStart]);
+
+  useEffect(() => {
+    if (!shouldStart) return;
+
+    const duration = 2000;
+    const startTime = Date.now();
+    
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      
+      // Smooth easing
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      const currentValue = Math.round(end * easeOutQuart);
+      
+      setCount(currentValue);
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [end, shouldStart]);
+  
+  return (
+    <span>
+      {prefix}
+      {count}
+      {suffix}
+    </span>
+  );
+}
+
 export default function OurTechnologies() {
   const { t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [isStatsVisible, setIsStatsVisible] = useState(false);
+  const statsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isStatsVisible) {
+          setIsStatsVisible(true);
+        }
+      },
+      {
+        threshold: 0.3,
+        rootMargin: '0px 0px -100px 0px'
+      }
+    );
+
+    if (statsRef.current) {
+      observer.observe(statsRef.current);
+    }
+
+    return () => {
+      if (statsRef.current) {
+        observer.unobserve(statsRef.current);
+      }
+    };
+  }, [isStatsVisible]);
 
   const technologies = [
     {
@@ -236,7 +323,7 @@ export default function OurTechnologies() {
 
         {/* Stats Section */}
         <section className="py-16 px-6">
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-6xl mx-auto" ref={statsRef}>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -245,7 +332,14 @@ export default function OurTechnologies() {
                 viewport={{ once: true }}
                 className="glass rounded-2xl p-6 text-center"
               >
-                <div className="text-4xl font-black gradient-text-primary mb-2">{technologies.length}+</div>
+                <div className="text-4xl font-black gradient-text-primary mb-2">
+                  <AnimatedCounter 
+                    end={technologies.length} 
+                    suffix="+"
+                    delay={0}
+                    isVisible={isStatsVisible}
+                  />
+                </div>
                 <div className="text-white/80">Technologies</div>
               </motion.div>
               <motion.div
@@ -255,7 +349,14 @@ export default function OurTechnologies() {
                 viewport={{ once: true }}
                 className="glass rounded-2xl p-6 text-center"
               >
-                <div className="text-4xl font-black gradient-text-primary mb-2">{totalProjects}+</div>
+                <div className="text-4xl font-black gradient-text-primary mb-2">
+                  <AnimatedCounter 
+                    end={totalProjects} 
+                    suffix="+"
+                    delay={100}
+                    isVisible={isStatsVisible}
+                  />
+                </div>
                 <div className="text-white/80">Projects Delivered</div>
               </motion.div>
               <motion.div
@@ -265,7 +366,14 @@ export default function OurTechnologies() {
                 viewport={{ once: true }}
                 className="glass rounded-2xl p-6 text-center"
               >
-                <div className="text-4xl font-black gradient-text-primary mb-2">{averageExperience}+</div>
+                <div className="text-4xl font-black gradient-text-primary mb-2">
+                  <AnimatedCounter 
+                    end={averageExperience} 
+                    suffix="+"
+                    delay={200}
+                    isVisible={isStatsVisible}
+                  />
+                </div>
                 <div className="text-white/80">Years Experience</div>
               </motion.div>
               <motion.div
@@ -275,7 +383,14 @@ export default function OurTechnologies() {
                 viewport={{ once: true }}
                 className="glass rounded-2xl p-6 text-center"
               >
-                <div className="text-4xl font-black gradient-text-primary mb-2">{averageProficiency}%</div>
+                <div className="text-4xl font-black gradient-text-primary mb-2">
+                  <AnimatedCounter 
+                    end={averageProficiency} 
+                    suffix="%"
+                    delay={300}
+                    isVisible={isStatsVisible}
+                  />
+                </div>
                 <div className="text-white/80">Average Proficiency</div>
               </motion.div>
             </div>

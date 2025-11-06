@@ -49,13 +49,14 @@ export default function Hero() {
               {t('hero.ctaPrimary')}
             </motion.a>
             
-            <motion.button
-              className="border-2 border-white/20 px-10 py-3 rounded-full text-lg font-semibold text-white hover:bg-white/10 hover:border-white/40 transition-all duration-300"
+            <motion.a
+              href="/portfolio"
+              className="border-2 border-white/20 px-10 py-3 rounded-full text-lg font-semibold text-white hover:bg-white/10 hover:border-white/40 transition-all duration-300 inline-block"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
             >
               {t('hero.ctaSecondary')}
-            </motion.button>
+            </motion.a>
           </motion.div>
         </motion.div>
 

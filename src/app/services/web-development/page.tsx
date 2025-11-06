@@ -192,7 +192,7 @@ export default function WebDevelopment() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[
                 {
-                  iconName: "041-web development",
+                  iconName: "020-performance",
                   titleKey: "webDev.feature.performance.title",
                   descriptionKey: "webDev.feature.performance.description",
                   color: "from-yellow-400 to-orange-500"
@@ -237,7 +237,7 @@ export default function WebDevelopment() {
                   whileHover={{ scale: 1.05, y: -5 }}
                   className="glass rounded-2xl p-8 text-center group cursor-pointer"
                 >
-                  <div className="mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <div className="mb-6 flex justify-center group-hover:scale-110 transition-transform duration-300">
                     <CustomIcon name={feature.iconName} className="w-16 h-16 brightness-0 invert" />
                   </div>
                   <h3 className="text-xl font-bold mb-4 gradient-text-primary">{t(feature.titleKey)}</h3>
@@ -440,7 +440,7 @@ export default function WebDevelopment() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {[
-                  { number: 95, suffix: "+", labelKey: "webDev.stats.pagespeed", iconName: "041-web development" },
+                  { number: 95, suffix: "+", labelKey: "webDev.stats.pagespeed", iconName: "020-performance" },
                   { number: 400, suffix: "%", labelKey: "webDev.stats.traffic", iconName: "024-Grow up" },
                   { number: 99.9, suffix: "%", labelKey: "webDev.stats.uptime", iconName: "043-success" }
                 ].map((stat, index) => (
