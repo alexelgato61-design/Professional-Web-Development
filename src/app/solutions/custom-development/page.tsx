@@ -5,8 +5,11 @@ import { Code, Zap, Sparkles, Rocket, Heart, Star } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CustomIcon from '@/components/CustomIcon';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export default function CustomDevelopment() {
+  const { t } = useLanguage();
+  
   return (
     <div className="min-h-screen bg-cosmic-navy-900 text-white overflow-x-hidden">
       {/* Background Effects */}
@@ -42,7 +45,7 @@ export default function CustomDevelopment() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black mb-6"
             >
-              Custom <span className="gradient-text-primary">Development</span>
+              {t('customDev.hero.title')} <span className="gradient-text-primary">{t('customDev.hero.titleHighlight')}</span>
             </motion.h1>
 
             <motion.p
@@ -51,8 +54,7 @@ export default function CustomDevelopment() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-xl text-white/80 mb-12 leading-relaxed"
             >
-              We don't just code - we craft digital magic! Every line of code is written with love, 
-              creativity, and a sprinkle of innovation to bring your wildest ideas to life.
+              {t('customDev.hero.subtitle')}
             </motion.p>
 
             <motion.div
@@ -66,14 +68,14 @@ export default function CustomDevelopment() {
                 className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 rounded-full text-white font-bold hover:scale-105 transform transition-all duration-300 shadow-lg hover:shadow-cosmic-pink-500/25"
               >
                 <Heart className="w-5 h-5 mr-2" />
-                Let's Build Something Amazing
+                {t('customDev.hero.ctaPrimary')}
               </a>
               <a
                 href="/portfolio"
                 className="inline-flex items-center px-8 py-4 glass rounded-full text-white font-bold hover:scale-105 transform transition-all duration-300"
               >
                 <Star className="w-5 h-5 mr-2" />
-                See Our Magic in Action
+                {t('customDev.hero.ctaSecondary')}
               </a>
             </motion.div>
           </div>
@@ -90,10 +92,10 @@ export default function CustomDevelopment() {
               className="text-center mb-16"
             >
               <h2 className="text-4xl md:text-5xl font-black mb-6">
-                Why Our <span className="gradient-text-primary">Custom Code</span> Rocks
+                {t('customDev.features.title')} <span className="gradient-text-primary">{t('customDev.features.titleHighlight')}</span> {t('customDev.features.titleEnd')}
               </h2>
               <p className="text-xl text-white/70">
-                We're not your average developers - we're digital artists who happen to speak fluent code!
+                {t('customDev.features.subtitle')}
               </p>
             </motion.div>
 
@@ -101,43 +103,43 @@ export default function CustomDevelopment() {
               {[
                 {
                   iconName: "041-app",
-                  title: "Lightning Fast",
-                  description: "Our code runs faster than a caffeinated cheetah! Optimized for speed and performance.",
+                  titleKey: "customDev.features.feature1.title",
+                  descKey: "customDev.features.feature1.description",
                   color: "from-yellow-400 to-orange-500"
                 },
                 {
                   iconName: "043-success",
-                  title: "Future-Proof",
-                  description: "Built with tomorrow's tech today! Your app will stay fresh longer than your favorite memes.",
+                  titleKey: "customDev.features.feature2.title",
+                  descKey: "customDev.features.feature2.description",
                   color: "from-blue-400 to-purple-500"
                 },
                 {
                   iconName: "022-like",
-                  title: "Made with Love",
-                  description: "Every pixel, every function, every semicolon - crafted with passion and attention to detail.",
+                  titleKey: "customDev.features.feature3.title",
+                  descKey: "customDev.features.feature3.description",
                   color: "from-pink-400 to-red-500"
                 },
                 {
                   iconName: "018-innovation",
-                  title: "Pixel Perfect",
-                  description: "Designs so clean, even Marie Kondo would approve! Beautiful interfaces that spark joy.",
+                  titleKey: "customDev.features.feature4.title",
+                  descKey: "customDev.features.feature4.description",
                   color: "from-purple-400 to-pink-500"
                 },
                 {
                   iconName: "004-certificate",
-                  title: "Award-Worthy",
-                  description: "Code quality so good, it deserves its own red carpet moment! Clean, documented, and scalable.",
+                  titleKey: "customDev.features.feature5.title",
+                  descKey: "customDev.features.feature5.description",
                   color: "from-green-400 to-blue-500"
                 },
                 {
                   iconName: "030-programming",
-                  title: "Tech Wizardry",
-                  description: "We speak fluent JavaScript, Python, React, and even ancient PHP (when needed)!",
+                  titleKey: "customDev.features.feature6.title",
+                  descKey: "customDev.features.feature6.description",
                   color: "from-cyan-400 to-blue-500"
                 }
               ].map((feature, index) => (
                 <motion.div
-                  key={feature.title}
+                  key={feature.titleKey}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -148,8 +150,8 @@ export default function CustomDevelopment() {
                   <div className="mb-6 group-hover:scale-110 transition-transform duration-300">
                     <CustomIcon name={feature.iconName} className="w-16 h-16 brightness-0 invert" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4 gradient-text-primary">{feature.title}</h3>
-                  <p className="text-white/70 leading-relaxed">{feature.description}</p>
+                  <h3 className="text-xl font-bold mb-4 gradient-text-primary">{t(feature.titleKey)}</h3>
+                  <p className="text-white/70 leading-relaxed">{t(feature.descKey)}</p>
                 </motion.div>
               ))}
             </div>
@@ -167,10 +169,10 @@ export default function CustomDevelopment() {
               className="text-center mb-16"
             >
               <h2 className="text-4xl md:text-5xl font-black mb-6">
-                Our <span className="gradient-text-primary">Magic Process</span>
+                {t('customDev.process.title')} <span className="gradient-text-primary">{t('customDev.process.titleHighlight')}</span>
               </h2>
               <p className="text-xl text-white/70">
-                From "I have an idea" to "OMG this is amazing!" - here's how we make it happen!
+                {t('customDev.process.subtitle')}
               </p>
             </motion.div>
 
@@ -178,28 +180,28 @@ export default function CustomDevelopment() {
               {[
                 {
                   step: "1",
-                  title: "Dream It Up",
-                  description: "Share your wildest ideas with us! No concept is too crazy - we love a good challenge."
+                  titleKey: "customDev.process.step1.title",
+                  descKey: "customDev.process.step1.description"
                 },
                 {
                   step: "2",
-                  title: "Plan the Magic",
-                  description: "We map out every detail, create blueprints, and plan the perfect user experience."
+                  titleKey: "customDev.process.step2.title",
+                  descKey: "customDev.process.step2.description"
                 },
                 {
                   step: "3",
-                  title: "Code with Love",
-                  description: "Our developers work their magic, writing clean, efficient, and scalable code."
+                  titleKey: "customDev.process.step3.title",
+                  descKey: "customDev.process.step3.description"
                 },
                 {
                   step: "4",
-                  title: "Polish & Perfect",
-                  description: "Testing, tweaking, and perfecting until everything works like a dream."
+                  titleKey: "customDev.process.step4.title",
+                  descKey: "customDev.process.step4.description"
                 },
                 {
                   step: "5",
-                  title: "Launch & Celebrate",
-                  description: "Your custom solution goes live, and we celebrate your success together!"
+                  titleKey: "customDev.process.step5.title",
+                  descKey: "customDev.process.step5.description"
                 }
               ].map((process, index) => (
                 <motion.div
@@ -214,8 +216,8 @@ export default function CustomDevelopment() {
                     <span className="text-2xl font-black text-white">{process.step}</span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold mb-2 gradient-text-primary">{process.title}</h3>
-                    <p className="text-white/70">{process.description}</p>
+                    <h3 className="text-xl font-bold mb-2 gradient-text-primary">{t(process.titleKey)}</h3>
+                    <p className="text-white/70">{t(process.descKey)}</p>
                   </div>
                 </motion.div>
               ))}
@@ -234,17 +236,17 @@ export default function CustomDevelopment() {
               className="glass rounded-3xl p-12"
             >
               <h2 className="text-4xl md:text-5xl font-black mb-6">
-                Ready to Create <span className="gradient-text-primary">Something Epic</span>?
+                {t('customDev.cta.title')} <span className="gradient-text-primary">{t('customDev.cta.titleHighlight')}</span>?
               </h2>
               <p className="text-xl text-white/70 mb-8">
-                Let's turn your idea into a digital masterpiece that'll make your competitors go "Wait, how did they do that?!"
+                {t('customDev.cta.subtitle')}
               </p>
               <a
                 href="/contact"
                 className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 rounded-full text-white font-bold text-lg hover:scale-105 transform transition-all duration-300 shadow-lg hover:shadow-cosmic-pink-500/25"
               >
                 <Rocket className="w-6 h-6 mr-3" />
-                Contact us
+                {t('customDev.cta.button')}
               </a>
             </motion.div>
           </div>

@@ -173,10 +173,10 @@ export default function DigitalAdvertising() {
               className="text-center mb-16"
             >
               <h2 className="text-4xl md:text-5xl font-black mb-6">
-                Why Our <span className="gradient-text-primary">Ad Campaigns</span> Dominate
+                {t('digitalAds.features.title')} <span className="gradient-text-primary">{t('digitalAds.features.titleHighlight')}</span> {t('digitalAds.features.titleEnd')}
               </h2>
               <p className="text-xl text-white/70">
-                We don't just run ads - we create conversion machines that turn your budget into profit
+                {t('digitalAds.features.subtitle')}
               </p>
             </motion.div>
 
@@ -184,43 +184,43 @@ export default function DigitalAdvertising() {
               {[
                 {
                   iconName: "021-targeted marketing",
-                  title: "Precision Targeting",
-                  description: "Laser-focused targeting that reaches your ideal customers at the perfect moment.",
+                  titleKey: "digitalAds.features.feature1.title",
+                  descKey: "digitalAds.features.feature1.description",
                   color: "from-red-400 to-pink-500"
                 },
                 {
                   iconName: "007-data analytics",
-                  title: "Data-Driven Optimization",
-                  description: "Continuous A/B testing and optimization based on real performance data.",
+                  titleKey: "digitalAds.features.feature2.title",
+                  descKey: "digitalAds.features.feature2.description",
                   color: "from-blue-400 to-cyan-500"
                 },
                 {
                   iconName: "044-target",
-                  title: "Multi-Platform Campaigns",
-                  description: "Coordinated campaigns across Google, Facebook, Instagram, LinkedIn, and more.",
+                  titleKey: "digitalAds.features.feature3.title",
+                  descKey: "digitalAds.features.feature3.description",
                   color: "from-green-400 to-teal-500"
                 },
                 {
                   iconName: "025-video advertising",
-                  title: "Creative Excellence",
-                  description: "Compelling ad creatives that stop the scroll and drive action.",
+                  titleKey: "digitalAds.features.feature4.title",
+                  descKey: "digitalAds.features.feature4.description",
                   color: "from-purple-400 to-pink-500"
                 },
                 {
                   iconName: "024-data chart",
-                  title: "ROI Maximization",
-                  description: "Every dollar spent is tracked, measured, and optimized for maximum return.",
+                  titleKey: "digitalAds.features.feature5.title",
+                  descKey: "digitalAds.features.feature5.description",
                   color: "from-yellow-400 to-orange-500"
                 },
                 {
                   iconName: "098-promotion",
-                  title: "Campaign Management",
-                  description: "Full-service campaign management from strategy to execution to reporting.",
+                  titleKey: "digitalAds.features.feature6.title",
+                  descKey: "digitalAds.features.feature6.description",
                   color: "from-indigo-400 to-purple-500"
                 }
               ].map((feature, index) => (
                 <motion.div
-                  key={feature.title}
+                  key={feature.titleKey}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -231,8 +231,8 @@ export default function DigitalAdvertising() {
                   <div className="mb-6 group-hover:scale-110 transition-transform duration-300">
                     <CustomIcon name={feature.iconName} className="w-16 h-16 brightness-0 invert" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4 gradient-text-primary">{feature.title}</h3>
-                  <p className="text-white/70 leading-relaxed">{feature.description}</p>
+                  <h3 className="text-xl font-bold mb-4 gradient-text-primary">{t(feature.titleKey)}</h3>
+                  <p className="text-white/70 leading-relaxed">{t(feature.descKey)}</p>
                 </motion.div>
               ))}
             </div>
@@ -250,54 +250,54 @@ export default function DigitalAdvertising() {
               className="text-center mb-16"
             >
               <h2 className="text-4xl md:text-5xl font-black mb-6">
-                Dominate <span className="gradient-text-primary">Every Platform</span>
+                {t('digitalAds.platforms.title')} <span className="gradient-text-primary">{t('digitalAds.platforms.titleHighlight')}</span>
               </h2>
               <p className="text-xl text-white/70">
-                Strategic advertising across all major platforms for maximum reach and impact
+                {t('digitalAds.platforms.subtitle')}
               </p>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {[
                 {
-                  title: "Google Ads",
-                  description: "Capture high-intent customers with search, display, and shopping ads",
+                  titleKey: "digitalAds.platforms.platform1.title",
+                  descKey: "digitalAds.platforms.platform1.description",
                   iconName: "013-search",
-                  features: ["Search Campaigns", "Display Network", "Shopping Ads", "YouTube Ads", "Local Campaigns", "App Promotion"]
+                  features: ["digitalAds.platforms.platform1.feature1", "digitalAds.platforms.platform1.feature2", "digitalAds.platforms.platform1.feature3", "digitalAds.platforms.platform1.feature4", "digitalAds.platforms.platform1.feature5", "digitalAds.platforms.platform1.feature6"]
                 },
                 {
-                  title: "Facebook & Instagram Ads",
-                  description: "Visual storytelling that drives engagement and conversions",
+                  titleKey: "digitalAds.platforms.platform2.title",
+                  descKey: "digitalAds.platforms.platform2.description",
                   iconName: "046-social network",
-                  features: ["News Feed Ads", "Story Ads", "Video Campaigns", "Carousel Ads", "Lead Generation", "Retargeting"]
+                  features: ["digitalAds.platforms.platform2.feature1", "digitalAds.platforms.platform2.feature2", "digitalAds.platforms.platform2.feature3", "digitalAds.platforms.platform2.feature4", "digitalAds.platforms.platform2.feature5", "digitalAds.platforms.platform2.feature6"]
                 },
                 {
-                  title: "LinkedIn Advertising",
-                  description: "B2B advertising that reaches decision makers and professionals",
+                  titleKey: "digitalAds.platforms.platform3.title",
+                  descKey: "digitalAds.platforms.platform3.description",
                   iconName: "005-briefcase",
-                  features: ["Sponsored Content", "Message Ads", "Dynamic Ads", "Text Ads", "Lead Gen Forms", "Account Targeting"]
+                  features: ["digitalAds.platforms.platform3.feature1", "digitalAds.platforms.platform3.feature2", "digitalAds.platforms.platform3.feature3", "digitalAds.platforms.platform3.feature4", "digitalAds.platforms.platform3.feature5", "digitalAds.platforms.platform3.feature6"]
                 },
                 {
-                  title: "TikTok Advertising",
-                  description: "Creative campaigns that capture attention on the fastest-growing platform",
+                  titleKey: "digitalAds.platforms.platform4.title",
+                  descKey: "digitalAds.platforms.platform4.description",
                   iconName: "025-video advertising",
-                  features: ["In-Feed Ads", "Branded Effects", "TopView Ads", "Branded Hashtag", "Spark Ads", "Collection Ads"]
+                  features: ["digitalAds.platforms.platform4.feature1", "digitalAds.platforms.platform4.feature2", "digitalAds.platforms.platform4.feature3", "digitalAds.platforms.platform4.feature4", "digitalAds.platforms.platform4.feature5", "digitalAds.platforms.platform4.feature6"]
                 },
                 {
-                  title: "Twitter Ads",
-                  description: "Real-time engagement and brand awareness campaigns",
+                  titleKey: "digitalAds.platforms.platform5.title",
+                  descKey: "digitalAds.platforms.platform5.description",
                   iconName: "040-chat",
-                  features: ["Promoted Tweets", "Promoted Accounts", "Promoted Trends", "Video Ads", "Website Cards", "App Cards"]
+                  features: ["digitalAds.platforms.platform5.feature1", "digitalAds.platforms.platform5.feature2", "digitalAds.platforms.platform5.feature3", "digitalAds.platforms.platform5.feature4", "digitalAds.platforms.platform5.feature5", "digitalAds.platforms.platform5.feature6"]
                 },
                 {
-                  title: "Amazon Advertising",
-                  description: "Product advertising on the world's largest marketplace",
+                  titleKey: "digitalAds.platforms.platform6.title",
+                  descKey: "digitalAds.platforms.platform6.description",
                   iconName: "017-online shopping",
-                  features: ["Sponsored Products", "Sponsored Brands", "Display Ads", "Video Ads", "Stores", "DSP Campaigns"]
+                  features: ["digitalAds.platforms.platform6.feature1", "digitalAds.platforms.platform6.feature2", "digitalAds.platforms.platform6.feature3", "digitalAds.platforms.platform6.feature4", "digitalAds.platforms.platform6.feature5", "digitalAds.platforms.platform6.feature6"]
                 }
               ].map((platform, index) => (
                 <motion.div
-                  key={platform.title}
+                  key={platform.titleKey}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -309,15 +309,15 @@ export default function DigitalAdvertising() {
                       <CustomIcon name={platform.iconName} className="w-12 h-12 brightness-0 invert" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold gradient-text-primary">{platform.title}</h3>
-                      <p className="text-white/70">{platform.description}</p>
+                      <h3 className="text-xl font-bold gradient-text-primary">{t(platform.titleKey)}</h3>
+                      <p className="text-white/70">{t(platform.descKey)}</p>
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    {platform.features.map((feature) => (
-                      <div key={feature} className="text-white/60 flex items-center text-sm">
+                    {platform.features.map((featureKey) => (
+                      <div key={featureKey} className="text-white/60 flex items-center text-sm">
                         <CustomIcon name="005-correct" className="w-3 h-3 mr-2 brightness-0 invert" />
-                        {feature}
+                        {t(featureKey)}
                       </div>
                     ))}
                   </div>
@@ -338,48 +338,48 @@ export default function DigitalAdvertising() {
               className="text-center mb-16"
             >
               <h2 className="text-4xl md:text-5xl font-black mb-6">
-                <span className="gradient-text-primary">Campaign Types</span> We Master
+                <span className="gradient-text-primary">{t('digitalAds.campaigns.titleHighlight')}</span> {t('digitalAds.campaigns.title')}
               </h2>
               <p className="text-xl text-white/70">
-                From brand awareness to direct sales - we create campaigns that achieve your specific goals
+                {t('digitalAds.campaigns.subtitle')}
               </p>
             </motion.div>
 
             <div className="space-y-8">
               {[
                 {
-                  title: "Brand Awareness Campaigns",
-                  description: "Build recognition and establish your brand in the market with strategic reach campaigns.",
+                  titleKey: "digitalAds.campaigns.campaign1.title",
+                  descKey: "digitalAds.campaigns.campaign1.description",
                   iconName: "016-eye"
                 },
                 {
-                  title: "Lead Generation",
-                  description: "Capture qualified leads with compelling offers and optimized landing pages.",
+                  titleKey: "digitalAds.campaigns.campaign2.title",
+                  descKey: "digitalAds.campaigns.campaign2.description",
                   iconName: "005-briefcase"
                 },
                 {
-                  title: "E-commerce Sales",
-                  description: "Drive direct sales with product ads, shopping campaigns, and retargeting.",
+                  titleKey: "digitalAds.campaigns.campaign3.title",
+                  descKey: "digitalAds.campaigns.campaign3.description",
                   iconName: "017-online shopping"
                 },
                 {
-                  title: "App Downloads & Engagement",
-                  description: "Promote your mobile app and increase downloads, installs, and user engagement.",
+                  titleKey: "digitalAds.campaigns.campaign4.title",
+                  descKey: "digitalAds.campaigns.campaign4.description",
                   iconName: "041-app"
                 },
                 {
-                  title: "Local Business Promotion",
-                  description: "Drive foot traffic and local awareness with geo-targeted campaigns.",
+                  titleKey: "digitalAds.campaigns.campaign5.title",
+                  descKey: "digitalAds.campaigns.campaign5.description",
                   iconName: "023-pin"
                 },
                 {
-                  title: "Retargeting & Remarketing",
-                  description: "Re-engage website visitors and previous customers with personalized ads.",
+                  titleKey: "digitalAds.campaigns.campaign6.title",
+                  descKey: "digitalAds.campaigns.campaign6.description",
                   iconName: "021-targeted marketing"
                 }
               ].map((campaignType, index) => (
                 <motion.div
-                  key={campaignType.title}
+                  key={campaignType.titleKey}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -390,8 +390,8 @@ export default function DigitalAdvertising() {
                     <CustomIcon name={campaignType.iconName} className="w-12 h-12 brightness-0 invert" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold mb-2 gradient-text-primary">{campaignType.title}</h3>
-                    <p className="text-white/70">{campaignType.description}</p>
+                    <h3 className="text-xl font-bold mb-2 gradient-text-primary">{t(campaignType.titleKey)}</h3>
+                    <p className="text-white/70">{t(campaignType.descKey)}</p>
                   </div>
                 </motion.div>
               ))}

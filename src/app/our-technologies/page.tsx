@@ -253,12 +253,12 @@ export default function OurTechnologies() {
   ];
 
   const categories = [
-    { id: 'all', name: 'All Technologies', icon: <Code className="w-5 h-5" /> },
-    { id: 'Frontend', name: 'Frontend', icon: <Globe className="w-5 h-5" /> },
-    { id: 'Backend', name: 'Backend', icon: <Database className="w-5 h-5" /> },
-    { id: 'Mobile', name: 'Mobile', icon: <Smartphone className="w-5 h-5" /> },
-    { id: 'Database', name: 'Database', icon: <Database className="w-5 h-5" /> },
-    { id: 'Cloud', name: 'Cloud', icon: <Cloud className="w-5 h-5" /> }
+    { id: 'all', name: t('technologies.categories.all'), icon: <Code className="w-5 h-5" /> },
+    { id: 'Frontend', name: t('technologies.categories.frontend'), icon: <Globe className="w-5 h-5" /> },
+    { id: 'Backend', name: t('technologies.categories.backend'), icon: <Database className="w-5 h-5" /> },
+    { id: 'Mobile', name: t('technologies.categories.mobile'), icon: <Smartphone className="w-5 h-5" /> },
+    { id: 'Database', name: t('technologies.categories.database'), icon: <Database className="w-5 h-5" /> },
+    { id: 'Cloud', name: t('technologies.categories.cloud'), icon: <Cloud className="w-5 h-5" /> }
   ];
 
   const filteredTechnologies = technologies.filter(tech => {
@@ -306,7 +306,7 @@ export default function OurTechnologies() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black mb-6"
             >
-              Our <span className="gradient-text-primary">Technologies</span>
+              {t('technologies.hero.title')} <span className="gradient-text-primary">{t('technologies.hero.titleHighlight')}</span>
             </motion.h1>
 
             <motion.p
@@ -315,8 +315,7 @@ export default function OurTechnologies() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-xl text-white/80 mb-12 leading-relaxed"
             >
-              Discover the cutting-edge technologies and programming languages we use to build exceptional digital solutions. 
-              Our expertise spans across modern frameworks, databases, and cloud platforms.
+              {t('technologies.hero.subtitle')}
             </motion.p>
           </div>
         </section>
@@ -340,7 +339,7 @@ export default function OurTechnologies() {
                     isVisible={isStatsVisible}
                   />
                 </div>
-                <div className="text-white/80">Technologies</div>
+                <div className="text-white/80">{t('technologies.stats.technologies')}</div>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -357,7 +356,7 @@ export default function OurTechnologies() {
                     isVisible={isStatsVisible}
                   />
                 </div>
-                <div className="text-white/80">Projects Delivered</div>
+                <div className="text-white/80">{t('technologies.stats.projectsDelivered')}</div>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -374,7 +373,7 @@ export default function OurTechnologies() {
                     isVisible={isStatsVisible}
                   />
                 </div>
-                <div className="text-white/80">Years Experience</div>
+                <div className="text-white/80">{t('technologies.stats.yearsExperience')}</div>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -391,7 +390,7 @@ export default function OurTechnologies() {
                     isVisible={isStatsVisible}
                   />
                 </div>
-                <div className="text-white/80">Average Proficiency</div>
+                <div className="text-white/80">{t('technologies.stats.averageProficiency')}</div>
               </motion.div>
             </div>
           </div>
@@ -413,7 +412,7 @@ export default function OurTechnologies() {
                   <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white/60 w-5 h-5" />
                   <input
                     type="text"
-                    placeholder="Search technologies..."
+                    placeholder={t('technologies.search.placeholder')}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="w-full pl-12 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-cosmic-pink-500 focus:bg-white/15 transition-all duration-300"
@@ -468,14 +467,14 @@ export default function OurTechnologies() {
                     </div>
                     <div className="text-right">
                       <div className="text-2xl font-black gradient-text-primary">{tech.projectsUsed}</div>
-                      <div className="text-white/60 text-xs">Projects</div>
+                      <div className="text-white/60 text-xs">{t('technologies.card.projectsLabel')}</div>
                     </div>
                   </div>
 
                   {/* Progress Bar */}
                   <div className="mb-6">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="text-white/80 text-sm">Proficiency</span>
+                      <span className="text-white/80 text-sm">{t('technologies.card.proficiency')}</span>
                       <span className="text-cosmic-cyan-400 font-bold">{tech.proficiency}%</span>
                     </div>
                     <div className="w-full bg-white/10 rounded-full h-2">
@@ -493,15 +492,15 @@ export default function OurTechnologies() {
                   <div className="flex justify-between mb-6 text-sm">
                     <div className="text-center">
                       <div className="text-cosmic-cyan-400 font-bold">{tech.yearsExperience}+</div>
-                      <div className="text-white/60">Years</div>
+                      <div className="text-white/60">{t('technologies.card.years')}</div>
                     </div>
                     <div className="text-center">
                       <div className="text-green-400 font-bold">{tech.projectsUsed}</div>
-                      <div className="text-white/60">Projects</div>
+                      <div className="text-white/60">{t('technologies.card.projects')}</div>
                     </div>
                     <div className="text-center">
                       <div className="text-purple-400 font-bold">{tech.proficiency}%</div>
-                      <div className="text-white/60">Skill</div>
+                      <div className="text-white/60">{t('technologies.card.skill')}</div>
                     </div>
                   </div>
 
@@ -510,7 +509,7 @@ export default function OurTechnologies() {
 
                   {/* Use Cases */}
                   <div>
-                    <h4 className="text-white font-semibold mb-3 text-sm">Use Cases:</h4>
+                    <h4 className="text-white font-semibold mb-3 text-sm">{t('technologies.card.useCases')}:</h4>
                     <div className="flex flex-wrap gap-2">
                       {tech.useCases.map((useCase, i) => (
                         <span
@@ -539,11 +538,10 @@ export default function OurTechnologies() {
               className="glass rounded-3xl p-12 text-center"
             >
               <h2 className="text-3xl md:text-4xl font-black mb-6">
-                Ready to Build with <span className="gradient-text-primary">Modern Tech</span>?
+                {t('technologies.cta.title')} <span className="gradient-text-primary">{t('technologies.cta.titleHighlight')}</span>?
               </h2>
               <p className="text-white/80 mb-8 leading-relaxed">
-                Let's discuss your project and choose the perfect technology stack for your needs. 
-                Our expert team will guide you through the best solutions for your business.
+                {t('technologies.cta.subtitle')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
@@ -551,14 +549,14 @@ export default function OurTechnologies() {
                   className="px-8 py-4 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 rounded-full text-white font-bold hover:scale-105 transform transition-all duration-300 shadow-lg hover:shadow-cosmic-pink-500/25 flex items-center justify-center"
                 >
                   <TrendingUp className="w-5 h-5 mr-2" />
-                  Start Your Project
+                  {t('technologies.cta.startProject')}
                 </a>
                 <a
                   href="/consultation"
                   className="px-8 py-4 glass rounded-full text-white font-bold hover:scale-105 transform transition-all duration-300 flex items-center justify-center"
                 >
                   <Code className="w-5 h-5 mr-2" />
-                  Free Consultation
+                  {t('technologies.cta.freeConsultation')}
                 </a>
               </div>
             </motion.div>

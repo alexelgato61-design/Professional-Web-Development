@@ -21,44 +21,44 @@ export default function FAQ() {
 
   const faqs = [
     {
-      question: "What services do you offer?",
-      answer: "We provide comprehensive web development, mobile app development, AI integration, custom software solutions, hosting services, and technical consulting. Our expertise covers everything from simple websites to complex enterprise applications."
+      questionKey: "faq.questions.q1.question",
+      answerKey: "faq.questions.q1.answer"
     },
     {
-      question: "How long does a typical project take?",
-      answer: "Project timelines vary based on complexity. Simple websites take 1-2 weeks, complex web applications 4-8 weeks, and mobile apps 6-12 weeks. We provide detailed timelines during our initial consultation and keep you updated throughout the process."
+      questionKey: "faq.questions.q2.question",
+      answerKey: "faq.questions.q2.answer"
     },
     {
-      question: "What are your pricing models?",
-      answer: "We offer flexible pricing including fixed-price projects, hourly rates, and monthly retainers. Pricing depends on project scope, complexity, and timeline. We provide transparent quotes with no hidden fees after understanding your requirements."
+      questionKey: "faq.questions.q3.question",
+      answerKey: "faq.questions.q3.answer"
     },
     {
-      question: "Do you provide ongoing support and maintenance?",
-      answer: "Yes! We offer comprehensive maintenance packages including security updates, performance optimization, bug fixes, content updates, and technical support. Our support plans range from basic to premium based on your needs."
+      questionKey: "faq.questions.q4.question",
+      answerKey: "faq.questions.q4.answer"
     },
     {
-      question: "Can you work with existing systems and APIs?",
-      answer: "Absolutely! We specialize in integrating with existing systems, third-party APIs, databases, and legacy applications. We can modernize your current setup or build new solutions that work seamlessly with your existing infrastructure."
+      questionKey: "faq.questions.q5.question",
+      answerKey: "faq.questions.q5.answer"
     },
     {
-      question: "What technologies do you use?",
-      answer: "We use modern, industry-standard technologies including React, Next.js, Node.js, Python, Flutter, React Native, and various cloud platforms. We choose the best tech stack for each project based on requirements, scalability, and maintenance needs."
+      questionKey: "faq.questions.q6.question",
+      answerKey: "faq.questions.q6.answer"
     },
     {
-      question: "Do you offer hosting and deployment services?",
-      answer: "Yes, we provide end-to-end hosting solutions including domain setup, SSL certificates, server configuration, deployment automation, and ongoing server management. We work with reliable providers to ensure optimal performance and security."
+      questionKey: "faq.questions.q7.question",
+      answerKey: "faq.questions.q7.answer"
     },
     {
-      question: "How do you handle project communication?",
-      answer: "We maintain clear communication through regular updates, progress reports, and dedicated project channels. You'll have direct access to our team via email, chat, or scheduled calls. We provide weekly progress reports and are always available for questions."
+      questionKey: "faq.questions.q8.question",
+      answerKey: "faq.questions.q8.answer"
     },
     {
-      question: "What if I need changes during development?",
-      answer: "We understand requirements can evolve. We include reasonable revisions in our projects and have a clear change request process for additional features. We'll discuss any timeline or cost implications upfront and get your approval before proceeding."
+      questionKey: "faq.questions.q9.question",
+      answerKey: "faq.questions.q9.answer"
     },
     {
-      question: "Do you sign NDAs and ensure data security?",
-      answer: "Absolutely! We take confidentiality and data security seriously. We're happy to sign NDAs and follow strict security protocols. All our development practices include secure coding standards, encrypted communications, and safe data handling procedures."
+      questionKey: "faq.questions.q10.question",
+      answerKey: "faq.questions.q10.answer"
     }
   ];
 
@@ -96,7 +96,7 @@ export default function FAQ() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black mb-6"
             >
-              Frequently Asked <span className="gradient-text-primary">Questions</span>
+              {t('faq.hero.title')} <span className="gradient-text-primary">{t('faq.hero.titleHighlight')}</span>
             </motion.h1>
 
             <motion.p
@@ -105,8 +105,7 @@ export default function FAQ() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-xl text-white/80 mb-12 leading-relaxed"
             >
-              Get quick answers to common questions about our services, processes, and support. 
-              Can't find what you're looking for? Contact us directly for personalized assistance.
+              {t('faq.hero.subtitle')}
             </motion.p>
           </div>
         </section>
@@ -128,7 +127,7 @@ export default function FAQ() {
                     onClick={() => toggleItem(index)}
                     className="w-full p-6 text-left flex items-center justify-between hover:bg-white/5 transition-colors duration-300"
                   >
-                    <h3 className="text-lg font-semibold text-white pr-4">{faq.question}</h3>
+                    <h3 className="text-lg font-semibold text-white pr-4">{t(faq.questionKey)}</h3>
                     {openItems.includes(index) ? (
                       <ChevronUp className="w-5 h-5 text-cosmic-pink-500 flex-shrink-0" />
                     ) : (
@@ -145,7 +144,7 @@ export default function FAQ() {
                       className="px-6 pb-6"
                     >
                       <div className="pt-4 border-t border-white/10">
-                        <p className="text-white/80 leading-relaxed">{faq.answer}</p>
+                        <p className="text-white/80 leading-relaxed">{t(faq.answerKey)}</p>
                       </div>
                     </motion.div>
                   )}
@@ -166,10 +165,10 @@ export default function FAQ() {
               className="glass rounded-3xl p-12 text-center"
             >
               <h2 className="text-3xl md:text-4xl font-black mb-6">
-                Still Have <span className="gradient-text-primary">Questions</span>?
+                {t('faq.cta.title')} <span className="gradient-text-primary">{t('faq.cta.titleHighlight')}</span>?
               </h2>
               <p className="text-xl text-white/70 mb-8">
-                Our team is here to help! Get in touch for personalized answers and free consultation.
+                {t('faq.cta.subtitle')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
@@ -177,14 +176,14 @@ export default function FAQ() {
                   className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 rounded-full text-white font-bold hover:scale-105 transform transition-all duration-300 shadow-lg hover:shadow-cosmic-pink-500/25"
                 >
                   <MessageCircle className="w-5 h-5 mr-2" />
-                  Contact Us
+                  {t('faq.cta.contactButton')}
                 </a>
                 <a
                   href="/consultation"
                   className="inline-flex items-center px-8 py-4 glass rounded-full text-white font-bold hover:scale-105 transform transition-all duration-300"
                 >
                   <Phone className="w-5 h-5 mr-2" />
-                  Free Consultation
+                  {t('faq.cta.consultationButton')}
                 </a>
               </div>
             </motion.div>

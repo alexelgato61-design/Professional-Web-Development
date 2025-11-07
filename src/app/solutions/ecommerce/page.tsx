@@ -104,7 +104,7 @@ export default function Ecommerce() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black mb-6"
             >
-              E-commerce <span className="gradient-text-primary">Solutions</span>
+              {t('ecommerce.hero.title')} <span className="gradient-text-primary">{t('ecommerce.hero.titleHighlight')}</span>
             </motion.h1>
 
             <motion.p
@@ -113,8 +113,7 @@ export default function Ecommerce() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-xl text-white/80 mb-12 leading-relaxed"
             >
-              Turn your passion into profit! We build online stores that don't just sell products - 
-              they create shopping experiences so delightful, customers can't help but come back for more!
+              {t('ecommerce.hero.subtitle')}
             </motion.p>
 
             <motion.div
@@ -128,14 +127,14 @@ export default function Ecommerce() {
                 className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 rounded-full text-white font-bold hover:scale-105 transform transition-all duration-300 shadow-lg hover:shadow-cosmic-pink-500/25"
               >
                 <ShoppingCart className="w-5 h-5 mr-2" />
-                Launch My Store
+                {t('ecommerce.hero.ctaPrimary')}
               </a>
               <a
                 href="/portfolio"
                 className="inline-flex items-center px-8 py-4 glass rounded-full text-white font-bold hover:scale-105 transform transition-all duration-300"
               >
                 <TrendingUp className="w-5 h-5 mr-2" />
-                See Success Stories
+                {t('ecommerce.hero.ctaSecondary')}
               </a>
             </motion.div>
           </div>
@@ -152,10 +151,10 @@ export default function Ecommerce() {
               className="text-center mb-16"
             >
               <h2 className="text-4xl md:text-5xl font-black mb-6">
-                Why Our <span className="gradient-text-primary">Stores</span> Are Irresistible
+                {t('ecommerce.features.title')} <span className="gradient-text-primary">{t('ecommerce.features.titleHighlight')}</span> {t('ecommerce.features.titleEnd')}
               </h2>
               <p className="text-xl text-white/70">
-                We don't just build shops - we create digital shopping paradises!
+                {t('ecommerce.features.subtitle')}
               </p>
             </motion.div>
 
@@ -163,43 +162,43 @@ export default function Ecommerce() {
               {[
                 {
                   iconName: "012-payment",
-                  title: "Payment Magic",
-                  description: "Accept everything from credit cards to crypto! Making it easier to take their money (in the nicest way).",
+                  titleKey: "ecommerce.features.feature1.title",
+                  descKey: "ecommerce.features.feature1.description",
                   color: "from-green-400 to-emerald-500"
                 },
                 {
                   iconName: "034-shield",
-                  title: "Fort Knox Security",
-                  description: "Your customers' data is safer than the Queen's crown jewels. SSL, encryption, the works!",
+                  titleKey: "ecommerce.features.feature2.title",
+                  descKey: "ecommerce.features.feature2.description",
                   color: "from-blue-400 to-cyan-500"
                 },
                 {
                   iconName: "020-store front",
-                  title: "Shipping Simplified",
-                  description: "From local delivery to worldwide shipping - we make logistics look like child's play.",
+                  titleKey: "ecommerce.features.feature3.title",
+                  descKey: "ecommerce.features.feature3.description",
                   color: "from-orange-400 to-red-500"
                 },
                 {
                   iconName: "041-app",
-                  title: "Lightning Fast",
-                  description: "Faster loading than your customers can say 'Add to Cart!' Speed = More sales. Math!",
+                  titleKey: "ecommerce.features.feature4.title",
+                  descKey: "ecommerce.features.feature4.description",
                   color: "from-yellow-400 to-orange-500"
                 },
                 {
                   iconName: "024-data chart",
-                  title: "Sales Analytics",
-                  description: "Know exactly what's hot and what's not. Data so good, you'll feel like a retail psychic!",
+                  titleKey: "ecommerce.features.feature5.title",
+                  descKey: "ecommerce.features.feature5.description",
                   color: "from-purple-400 to-pink-500"
                 },
                 {
                   iconName: "035-shopping bag",
-                  title: "Cart Abandonment Rescue",
-                  description: "We'll win back those customers who got cold feet. Like relationship counseling, but for shopping!",
+                  titleKey: "ecommerce.features.feature6.title",
+                  descKey: "ecommerce.features.feature6.description",
                   color: "from-indigo-400 to-purple-500"
                 }
               ].map((feature, index) => (
                 <motion.div
-                  key={feature.title}
+                  key={feature.titleKey}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -210,8 +209,8 @@ export default function Ecommerce() {
                   <div className="mb-6 group-hover:scale-110 transition-transform duration-300">
                     <CustomIcon name={feature.iconName} className="w-16 h-16 brightness-0 invert" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4 gradient-text-primary">{feature.title}</h3>
-                  <p className="text-white/70 leading-relaxed">{feature.description}</p>
+                  <h3 className="text-xl font-bold mb-4 gradient-text-primary">{t(feature.titleKey)}</h3>
+                  <p className="text-white/70 leading-relaxed">{t(feature.descKey)}</p>
                 </motion.div>
               ))}
             </div>
@@ -229,49 +228,49 @@ export default function Ecommerce() {
               className="text-center mb-16"
             >
               <h2 className="text-4xl md:text-5xl font-black mb-6">
-                Every Type of <span className="gradient-text-primary">Store</span> Imaginable
+                {t('ecommerce.storeTypes.title')} <span className="gradient-text-primary">{t('ecommerce.storeTypes.titleHighlight')}</span> {t('ecommerce.storeTypes.titleEnd')}
               </h2>
               <p className="text-xl text-white/70">
-                From selling handmade jewelry to rocket ships - we've got you covered!
+                {t('ecommerce.storeTypes.subtitle')}
               </p>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
                 {
-                  title: "Fashion & Beauty",
-                  description: "Trendy stores that make fashionistas swoon",
-                  examples: ["Clothing", "Accessories", "Cosmetics", "Jewelry"]
+                  titleKey: "ecommerce.storeTypes.type1.title",
+                  descKey: "ecommerce.storeTypes.type1.description",
+                  examples: ["ecommerce.storeTypes.type1.example1", "ecommerce.storeTypes.type1.example2", "ecommerce.storeTypes.type1.example3", "ecommerce.storeTypes.type1.example4"]
                 },
                 {
-                  title: "Tech & Gadgets",
-                  description: "Sleek stores for all things digital",
-                  examples: ["Electronics", "Software", "Gaming", "Apps"]
+                  titleKey: "ecommerce.storeTypes.type2.title",
+                  descKey: "ecommerce.storeTypes.type2.description",
+                  examples: ["ecommerce.storeTypes.type2.example1", "ecommerce.storeTypes.type2.example2", "ecommerce.storeTypes.type2.example3", "ecommerce.storeTypes.type2.example4"]
                 },
                 {
-                  title: "Food & Beverage",
-                  description: "Delicious online experiences",
-                  examples: ["Restaurants", "Delivery", "Gourmet", "Catering"]
+                  titleKey: "ecommerce.storeTypes.type3.title",
+                  descKey: "ecommerce.storeTypes.type3.description",
+                  examples: ["ecommerce.storeTypes.type3.example1", "ecommerce.storeTypes.type3.example2", "ecommerce.storeTypes.type3.example3", "ecommerce.storeTypes.type3.example4"]
                 },
                 {
-                  title: "Services & More",
-                  description: "Whatever you're selling, we'll make it shine",
-                  examples: ["Consulting", "Education", "Fitness", "Art"]
+                  titleKey: "ecommerce.storeTypes.type4.title",
+                  descKey: "ecommerce.storeTypes.type4.description",
+                  examples: ["ecommerce.storeTypes.type4.example1", "ecommerce.storeTypes.type4.example2", "ecommerce.storeTypes.type4.example3", "ecommerce.storeTypes.type4.example4"]
                 }
               ].map((type, index) => (
                 <motion.div
-                  key={type.title}
+                  key={type.titleKey}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
                   className="glass rounded-2xl p-6 text-center"
                 >
-                  <h3 className="text-xl font-bold mb-4 gradient-text-primary">{type.title}</h3>
-                  <p className="text-white/70 mb-4">{type.description}</p>
+                  <h3 className="text-xl font-bold mb-4 gradient-text-primary">{t(type.titleKey)}</h3>
+                  <p className="text-white/70 mb-4">{t(type.descKey)}</p>
                   <ul className="space-y-2">
-                    {type.examples.map((example) => (
-                      <li key={example} className="text-sm text-white/60">• {example}</li>
+                    {type.examples.map((exampleKey) => (
+                      <li key={exampleKey} className="text-sm text-white/60">• {t(exampleKey)}</li>
                     ))}
                   </ul>
                 </motion.div>

@@ -192,43 +192,43 @@ export default function BusinessApps() {
               {[
                 {
                   iconName: "046-teamwork",
-                  title: "Team Collaboration",
-                  description: "Get your team working together like they're in a buddy movie - smooth, efficient, and occasionally hilarious!",
+                  titleKey: "businessApps.features.feature1.title",
+                  descKey: "businessApps.features.feature1.description",
                   color: "from-blue-400 to-cyan-500"
                 },
                 {
                   iconName: "007-data analytics",
-                  title: "Smart Analytics",
-                  description: "Turn your data into insights so clear, even your intern will sound like a business genius in meetings!",
+                  titleKey: "businessApps.features.feature2.title",
+                  descKey: "businessApps.features.feature2.description",
                   color: "from-green-400 to-teal-500"
                 },
                 {
                   iconName: "007-cloud",
-                  title: "Cloud Powered",
-                  description: "Access your business from anywhere - your office, the beach, or hiding in the bathroom during family dinner!",
+                  titleKey: "businessApps.features.feature3.title",
+                  descKey: "businessApps.features.feature3.description",
                   color: "from-purple-400 to-blue-500"
                 },
                 {
                   iconName: "001-agile",
-                  title: "Automation Magic",
-                  description: "Let robots handle the boring stuff while you focus on world domination (or at least lunch planning)!",
+                  titleKey: "businessApps.features.feature4.title",
+                  descKey: "businessApps.features.feature4.description",
                   color: "from-yellow-400 to-orange-500"
                 },
                 {
                   iconName: "014-data security",
-                  title: "Enterprise Security",
-                  description: "Your business data is protected better than a royal family secret. Fort Knox has nothing on us!",
+                  titleKey: "businessApps.features.feature5.title",
+                  descKey: "businessApps.features.feature5.description",
                   color: "from-red-400 to-pink-500"
                 },
                 {
                   iconName: "015-smartphone",
-                  title: "Mobile First",
-                  description: "Works perfectly on phones, tablets, and that weird smartwatch your CEO insists on using!",
+                  titleKey: "businessApps.features.feature6.title",
+                  descKey: "businessApps.features.feature6.description",
                   color: "from-indigo-400 to-purple-500"
                 }
               ].map((feature, index) => (
                 <motion.div
-                  key={feature.title}
+                  key={feature.titleKey}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -239,8 +239,8 @@ export default function BusinessApps() {
                   <div className="mb-6 group-hover:scale-110 transition-transform duration-300">
                     <CustomIcon name={feature.iconName} className="w-16 h-16 brightness-0 invert" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4 gradient-text-primary">{feature.title}</h3>
-                  <p className="text-white/70 leading-relaxed">{feature.description}</p>
+                  <h3 className="text-xl font-bold mb-4 gradient-text-primary">{t(feature.titleKey)}</h3>
+                  <p className="text-white/70 leading-relaxed">{t(feature.descKey)}</p>
                 </motion.div>
               ))}
             </div>
@@ -268,44 +268,74 @@ export default function BusinessApps() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {[
                 {
-                  title: "Project Management Apps",
+                  titleKey: "businessApps.appTypes.type1.title",
                   iconName: "037-project management",
-                  description: "Keep projects on track without the chaos",
-                  features: ["Task tracking", "Team collaboration", "Timeline management", "Resource allocation"]
+                  descKey: "businessApps.appTypes.type1.description",
+                  features: [
+                    "businessApps.appTypes.type1.feature1",
+                    "businessApps.appTypes.type1.feature2",
+                    "businessApps.appTypes.type1.feature3",
+                    "businessApps.appTypes.type1.feature4"
+                  ]
                 },
                 {
-                  title: "CRM & Sales Apps",
+                  titleKey: "businessApps.appTypes.type2.title",
                   iconName: "005-briefcase",
-                  description: "Turn leads into loyal customers",
-                  features: ["Contact management", "Sales pipeline", "Follow-up automation", "Performance tracking"]
+                  descKey: "businessApps.appTypes.type2.description",
+                  features: [
+                    "businessApps.appTypes.type2.feature1",
+                    "businessApps.appTypes.type2.feature2",
+                    "businessApps.appTypes.type2.feature3",
+                    "businessApps.appTypes.type2.feature4"
+                  ]
                 },
                 {
-                  title: "Inventory Management",
+                  titleKey: "businessApps.appTypes.type3.title",
                   iconName: "008-box",
-                  description: "Know what you have, where it is, always",
-                  features: ["Stock tracking", "Low stock alerts", "Supplier management", "Order automation"]
+                  descKey: "businessApps.appTypes.type3.description",
+                  features: [
+                    "businessApps.appTypes.type3.feature1",
+                    "businessApps.appTypes.type3.feature2",
+                    "businessApps.appTypes.type3.feature3",
+                    "businessApps.appTypes.type3.feature4"
+                  ]
                 },
                 {
-                  title: "Employee Management",
+                  titleKey: "businessApps.appTypes.type4.title",
                   iconName: "012-employees",
-                  description: "Make HR tasks actually manageable",
-                  features: ["Time tracking", "Performance reviews", "Scheduling", "Benefits management"]
+                  descKey: "businessApps.appTypes.type4.description",
+                  features: [
+                    "businessApps.appTypes.type4.feature1",
+                    "businessApps.appTypes.type4.feature2",
+                    "businessApps.appTypes.type4.feature3",
+                    "businessApps.appTypes.type4.feature4"
+                  ]
                 },
                 {
-                  title: "Financial Dashboards",
+                  titleKey: "businessApps.appTypes.type5.title",
                   iconName: "022-financial",
-                  description: "See your money flow in real-time",
-                  features: ["Revenue tracking", "Expense management", "Profit analysis", "Financial reporting"]
+                  descKey: "businessApps.appTypes.type5.description",
+                  features: [
+                    "businessApps.appTypes.type5.feature1",
+                    "businessApps.appTypes.type5.feature2",
+                    "businessApps.appTypes.type5.feature3",
+                    "businessApps.appTypes.type5.feature4"
+                  ]
                 },
                 {
-                  title: "Custom Workflows",
+                  titleKey: "businessApps.appTypes.type6.title",
                   iconName: "033-setting",
-                  description: "Whatever your business does, we'll app-ify it",
-                  features: ["Process automation", "Custom forms", "Approval workflows", "Integration ready"]
+                  descKey: "businessApps.appTypes.type6.description",
+                  features: [
+                    "businessApps.appTypes.type6.feature1",
+                    "businessApps.appTypes.type6.feature2",
+                    "businessApps.appTypes.type6.feature3",
+                    "businessApps.appTypes.type6.feature4"
+                  ]
                 }
               ].map((appType, index) => (
                 <motion.div
-                  key={appType.title}
+                  key={appType.titleKey}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -317,15 +347,15 @@ export default function BusinessApps() {
                       <CustomIcon name={appType.iconName} className="w-12 h-12 brightness-0 invert" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold gradient-text-primary">{appType.title}</h3>
-                      <p className="text-white/70">{appType.description}</p>
+                      <h3 className="text-xl font-bold gradient-text-primary">{t(appType.titleKey)}</h3>
+                      <p className="text-white/70">{t(appType.descKey)}</p>
                     </div>
                   </div>
                   <ul className="space-y-2">
-                    {appType.features.map((feature) => (
-                      <li key={feature} className="text-white/60 flex items-center">
+                    {appType.features.map((featureKey) => (
+                      <li key={featureKey} className="text-white/60 flex items-center">
                         <CustomIcon name="005-correct" className="w-4 h-4 mr-3 brightness-0 invert" />
-                        {feature}
+                        {t(featureKey)}
                       </li>
                     ))}
                   </ul>
@@ -403,33 +433,33 @@ export default function BusinessApps() {
               {[
                 {
                   step: "1",
-                  title: "Discovery Call",
-                  description: "We learn about your business, your pain points, and your dreams (business dreams, mostly)."
+                  titleKey: "businessApps.process.step1.title",
+                  descKey: "businessApps.process.step1.description"
                 },
                 {
                   step: "2",
-                  title: "Design & Planning",
-                  description: "We create wireframes and plan the user experience that'll make your team happy."
+                  titleKey: "businessApps.process.step2.title",
+                  descKey: "businessApps.process.step2.description"
                 },
                 {
                   step: "3",
-                  title: "Development Magic",
-                  description: "Our developers work their coding wizardry to bring your app to life."
+                  titleKey: "businessApps.process.step3.title",
+                  descKey: "businessApps.process.step3.description"
                 },
                 {
                   step: "4",
-                  title: "Testing & Refinement",
-                  description: "We test everything until it's bulletproof (and user-proof too)."
+                  titleKey: "businessApps.process.step4.title",
+                  descKey: "businessApps.process.step4.description"
                 },
                 {
                   step: "5",
-                  title: "Launch & Training",
-                  description: "We launch your app and train your team so they can use it like pros."
+                  titleKey: "businessApps.process.step5.title",
+                  descKey: "businessApps.process.step5.description"
                 },
                 {
                   step: "6",
-                  title: "Ongoing Support",
-                  description: "We stick around to help, update, and make improvements as your business grows."
+                  titleKey: "businessApps.process.step6.title",
+                  descKey: "businessApps.process.step6.description"
                 }
               ].map((process, index) => (
                 <motion.div
@@ -444,8 +474,8 @@ export default function BusinessApps() {
                     <span className="text-2xl font-black text-white">{process.step}</span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold mb-2 gradient-text-primary">{process.title}</h3>
-                    <p className="text-white/70">{process.description}</p>
+                    <h3 className="text-xl font-bold mb-2 gradient-text-primary">{t(process.titleKey)}</h3>
+                    <p className="text-white/70">{t(process.descKey)}</p>
                   </div>
                 </motion.div>
               ))}

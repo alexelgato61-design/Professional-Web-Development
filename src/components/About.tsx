@@ -81,54 +81,54 @@ export default function About() {
   const milestones = [
     {
       year: "2019",
-      title: "Company Founded",
-      description: "Paguinas Web was established with a vision to democratize web development for Spanish-speaking businesses."
+      title: t('about.milestones.milestone1.title'),
+      description: t('about.milestones.milestone1.description')
     },
     {
       year: "2020",
-      title: "First 100 Clients",
-      description: "Reached our first major milestone, delivering custom websites and applications across Europe and Latin America."
+      title: t('about.milestones.milestone2.title'),
+      description: t('about.milestones.milestone2.description')
     },
     {
       year: "2022",
-      title: "Service Expansion",
-      description: "Expanded our offerings to include mobile applications, SaaS development, and AI-powered chatbots."
+      title: t('about.milestones.milestone3.title'),
+      description: t('about.milestones.milestone3.description')
     },
     {
       year: "2024",
-      title: "International Recognition",
-      description: "Recognized as a leading web development agency, serving over 500+ businesses worldwide."
+      title: t('about.milestones.milestone4.title'),
+      description: t('about.milestones.milestone4.description')
     }
   ];
 
   const values = [
     {
       icon: Code,
-      title: "Technical Excellence",
-      description: "We stay at the forefront of technology, using the latest frameworks and best practices to deliver cutting-edge solutions."
+      title: t('about.values.value1.title'),
+      description: t('about.values.value1.description')
     },
     {
       icon: Users,
-      title: "Client-Centric Approach",
-      description: "Every project is tailored to our client's unique needs, ensuring solutions that drive real business growth."
+      title: t('about.values.value2.title'),
+      description: t('about.values.value2.description')
     },
     {
       icon: Lightbulb,
-      title: "Innovation First",
-      description: "We embrace new technologies and creative solutions to solve complex business challenges effectively."
+      title: t('about.values.value3.title'),
+      description: t('about.values.value3.description')
     },
     {
       icon: Heart,
-      title: "Passionate Team",
-      description: "Our team is driven by passion for web development and commitment to delivering exceptional results."
+      title: t('about.values.value4.title'),
+      description: t('about.values.value4.description')
     }
   ];
 
   const stats = [
-    { number: 500, suffix: "+", label: "Projects Completed" },
-    { number: 15, suffix: "+", label: "Countries Served" },
-    { number: 6, suffix: "", label: "Years of Excellence" },
-    { number: 98, suffix: "%", label: "Client Satisfaction" }
+    { number: 500, suffix: "+", label: t('about.stats.projectsCompleted') },
+    { number: 15, suffix: "+", label: t('about.stats.countriesServed') },
+    { number: 6, suffix: "", label: t('about.stats.yearsExcellence') },
+    { number: 98, suffix: "%", label: t('about.stats.clientSatisfaction') }
   ];
 
   // State for animated stats
@@ -164,11 +164,10 @@ export default function About() {
           className="text-center mb-20"
         >
           <h1 className="text-5xl md:text-7xl font-black mb-6">
-            About <span className="gradient-text-primary">Paguinas Web</span>
+            {t('about.hero.title')} <span className="gradient-text-primary">{t('about.hero.company')}</span>
           </h1>
           <p className="text-xl text-white/70 max-w-4xl mx-auto leading-relaxed">
-            We are a passionate team of developers, designers, and digital strategists dedicated to creating 
-            exceptional web experiences that drive business growth and digital transformation.
+            {t('about.hero.description')}
           </p>
         </motion.div>
 
@@ -184,10 +183,9 @@ export default function About() {
             <div className="mb-6">
               <Target className="w-16 h-16 mx-auto text-cosmic-pink-500" />
             </div>
-            <h3 className="text-2xl font-bold mb-4 gradient-text-primary">Our Mission</h3>
+            <h3 className="text-2xl font-bold mb-4 gradient-text-primary">{t('about.mission.title')}</h3>
             <p className="text-white/70 leading-relaxed">
-              To empower businesses with innovative web solutions that enhance their digital presence, 
-              streamline operations, and drive sustainable growth in the digital economy.
+              {t('about.mission.description')}
             </p>
           </motion.div>
 
@@ -201,10 +199,9 @@ export default function About() {
             <div className="mb-6">
               <Eye className="w-16 h-16 mx-auto text-cosmic-cyan-400" />
             </div>
-            <h3 className="text-2xl font-bold mb-4 gradient-text-secondary">Our Vision</h3>
+            <h3 className="text-2xl font-bold mb-4 gradient-text-secondary">{t('about.vision.title')}</h3>
             <p className="text-white/70 leading-relaxed">
-              To become the leading web development partner for businesses worldwide, known for 
-              delivering transformative digital solutions that exceed expectations and create lasting value.
+              {t('about.vision.description')}
             </p>
           </motion.div>
 
@@ -218,10 +215,9 @@ export default function About() {
             <div className="mb-6">
               <Globe className="w-16 h-16 mx-auto text-cosmic-orange-500" />
             </div>
-            <h3 className="text-2xl font-bold mb-4 gradient-text-primary">Our Purpose</h3>
+            <h3 className="text-2xl font-bold mb-4 gradient-text-primary">{t('about.purpose.title')}</h3>
             <p className="text-white/70 leading-relaxed">
-              We bridge the gap between complex technology and business success, making advanced web 
-              development accessible to companies of all sizes across the global marketplace.
+              {t('about.purpose.description')}
             </p>
           </motion.div>
         </div>
@@ -237,29 +233,23 @@ export default function About() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
               <h2 className="text-4xl font-bold mb-8">
-                Our <span className="gradient-text-primary">Story</span>
+                {t('about.story.title')} <span className="gradient-text-primary">{t('about.story.titleHighlight')}</span>
               </h2>
               <div className="space-y-6 text-white/70 leading-relaxed">
                 <p>
-                  Founded in 2019, <strong className="text-white">Paguinas Web</strong> began with a simple yet ambitious goal: 
-                  to make professional web development accessible to Spanish-speaking businesses around the world. 
-                  What started as a small team of passionate developers has grown into a comprehensive digital agency.
+                  {t('about.story.paragraph1')}
                 </p>
                 <p>
-                  Our journey started when we recognized the gap between the growing demand for quality web development 
-                  services and the limited options available for businesses seeking personalized, culturally-aware solutions. 
-                  We set out to change that by combining technical expertise with deep understanding of diverse business needs.
+                  {t('about.story.paragraph2')}
                 </p>
                 <p>
-                  Today, we proudly serve clients across 15+ countries, having completed over 500 projects ranging from 
-                  simple WordPress websites to complex SaaS applications. Our commitment to excellence and innovation 
-                  continues to drive everything we do.
+                  {t('about.story.paragraph3')}
                 </p>
               </div>
             </div>
             
             <div className="glass rounded-3xl p-8">
-              <h3 className="text-2xl font-bold mb-8 text-center gradient-text-secondary">Company Milestones</h3>
+              <h3 className="text-2xl font-bold mb-8 text-center gradient-text-secondary">{t('about.milestones.title')}</h3>
               <div className="space-y-6">
                 {milestones.map((milestone, index) => (
                   <motion.div
@@ -294,10 +284,10 @@ export default function About() {
         >
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-6">
-              Our <span className="gradient-text-primary">Values</span>
+              {t('about.values.sectionTitle')} <span className="gradient-text-primary">{t('about.values.sectionTitleHighlight')}</span>
             </h2>
             <p className="text-xl text-white/70 max-w-3xl mx-auto">
-              These core values guide every decision we make and every project we deliver.
+              {t('about.values.sectionDescription')}
             </p>
           </div>
 
@@ -336,10 +326,10 @@ export default function About() {
         >
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-6">
-              Our <span className="gradient-text-primary">Impact</span>
+              {t('about.stats.sectionTitle')} <span className="gradient-text-primary">{t('about.stats.sectionTitleHighlight')}</span>
             </h2>
             <p className="text-xl text-white/70 max-w-3xl mx-auto">
-              Numbers that reflect our commitment to excellence and client success.
+              {t('about.stats.sectionDescription')}
             </p>
           </div>
 
@@ -379,10 +369,10 @@ export default function About() {
           className="text-center glass rounded-3xl p-12"
         >
           <h2 className="text-4xl font-bold mb-6">
-            Ready to Start Your <span className="gradient-text-primary">Digital Journey</span>?
+            {t('about.cta.title')} <span className="gradient-text-primary">{t('about.cta.titleHighlight')}</span>?
           </h2>
           <p className="text-xl text-white/70 mb-8 max-w-3xl mx-auto">
-            Let's work together to transform your ideas into powerful digital solutions that drive results.
+            {t('about.cta.description')}
           </p>
           <motion.a
             href="/contact"
@@ -390,7 +380,7 @@ export default function About() {
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
           >
-            <span>Get In Touch</span>
+            <span>{t('about.cta.button')}</span>
             <ArrowRight className="w-6 h-6" />
           </motion.a>
         </motion.div>

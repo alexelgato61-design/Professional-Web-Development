@@ -197,13 +197,18 @@ export default function Features() {
               <Settings className="w-12 h-12" />
             </div>
             <h3 className="text-3xl font-bold mb-6 gradient-text-primary">
-              Full-Stack Solutions
+              {t('features.fullStack.title')}
             </h3>
             <p className="text-white/70 text-lg leading-relaxed mb-8">
-              Complete development lifecycle from concept to deployment, including maintenance and scaling support.
+              {t('features.fullStack.description')}
             </p>
             <ul className="space-y-3">
-              {['Custom Software Development', 'Cloud Infrastructure', 'Database Design', 'DevOps & Deployment'].map((item) => (
+              {[
+                t('features.fullStack.item1'),
+                t('features.fullStack.item2'),
+                t('features.fullStack.item3'),
+                t('features.fullStack.item4')
+              ].map((item) => (
                 <li key={item} className="flex items-center text-white/80">
                   <span className="text-cosmic-cyan-400 mr-3">✓</span>
                   {item}
@@ -217,10 +222,10 @@ export default function Features() {
               <Award className="w-12 h-12" />
             </div>
             <h3 className="text-3xl font-bold mb-6 gradient-text-secondary">
-              Proven Excellence
+              {t('features.excellence.title')}
             </h3>
             <p className="text-white/70 text-lg leading-relaxed mb-8">
-              Award-winning development team with a track record of delivering successful projects for clients worldwide.
+              {t('features.excellence.description')}
             </p>
             <div 
               className="grid grid-cols-3 gap-4 sm:gap-6 md:gap-8 text-center"
@@ -234,7 +239,7 @@ export default function Features() {
                     isVisible={isStatsVisible}
                   />
                 </div>
-                <div className="text-white/60 text-sm sm:text-base">Projects</div>
+                <div className="text-white/60 text-sm sm:text-base">{t('features.excellence.projects')}</div>
               </div>
               <div className="space-y-2">
                 <div className="text-2xl sm:text-3xl font-bold gradient-text-primary">
@@ -244,7 +249,7 @@ export default function Features() {
                     isVisible={isStatsVisible}
                   />
                 </div>
-                <div className="text-white/60 text-sm sm:text-base leading-tight">Satisfied Clients</div>
+                <div className="text-white/60 text-sm sm:text-base leading-tight">{t('features.excellence.clients')}</div>
               </div>
               <div className="space-y-2">
                 <div className="text-2xl sm:text-3xl font-bold gradient-text-primary">
@@ -254,7 +259,7 @@ export default function Features() {
                     isVisible={isStatsVisible}
                   />
                 </div>
-                <div className="text-white/60 text-sm sm:text-base">Experience</div>
+                <div className="text-white/60 text-sm sm:text-base">{t('features.excellence.experience')}</div>
               </div>
             </div>
           </div>

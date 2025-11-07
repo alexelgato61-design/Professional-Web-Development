@@ -142,13 +142,13 @@ export default function Testimonials() {
           viewport={{ once: true }}
           className="glass rounded-3xl p-12 text-center"
         >
-          <h3 className="text-3xl font-bold mb-12 gradient-text-primary">Client Success Metrics</h3>
+          <h3 className="text-3xl font-bold mb-12 gradient-text-primary">{t('testimonials.metrics.title')}</h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
-              { number: 4, suffix: " weeks", label: "Average project delivery", icon: Clock },
-              { number: 300, suffix: "%", label: "Average ROI increase", icon: DollarSign },
-              { number: 200, suffix: "+", label: "Successful deployments", icon: Star },
-              { number: 99.9, suffix: "%", label: "Uptime guarantee", icon: CheckCircle }
+              { number: 4, suffix: t('testimonials.metrics.weeksSuffix'), label: t('testimonials.metrics.delivery'), icon: Clock },
+              { number: 300, suffix: "%", label: t('testimonials.metrics.roi'), icon: DollarSign },
+              { number: 200, suffix: "+", label: t('testimonials.metrics.deployments'), icon: Star },
+              { number: 99.9, suffix: "%", label: t('testimonials.metrics.uptime'), icon: CheckCircle }
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}

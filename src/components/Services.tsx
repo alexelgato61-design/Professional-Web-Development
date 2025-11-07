@@ -14,104 +14,104 @@ export default function Services() {
   const services = [
     {
       svgIcon: "031-website",
-      title: "Web Development",
-      description: "Build powerful and responsive websites that stand out. From elegant portfolios to robust business platforms — we deliver speed, security, and performance using modern technologies (Next.js, Node.js, React, Express, etc.).",
+      title: t('servicesPage.webDev.title'),
+      description: t('servicesPage.webDev.description'),
       features: [
-        "Custom static & dynamic websites",
-        "E-commerce platforms", 
-        "Admin dashboards",
-        "Landing pages optimized for conversions"
+        t('servicesPage.webDev.feature1'),
+        t('servicesPage.webDev.feature2'),
+        t('servicesPage.webDev.feature3'),
+        t('servicesPage.webDev.feature4')
       ],
       gradient: "from-cosmic-blue-500 to-cosmic-cyan-400",
       iconBg: "from-cosmic-blue-500 to-cosmic-cyan-400"
     },
     {
       svgIcon: "012-computer",
-      title: "WordPress Solutions",
-      description: "Smart, flexible, and easy-to-manage websites powered by WordPress. We create fast, SEO-ready sites that help your business grow.",
+      title: t('servicesPage.wordpress.title'),
+      description: t('servicesPage.wordpress.description'),
       features: [
-        "Custom WordPress themes & plugins",
-        "Website redesign & optimization",
-        "WooCommerce setup & customization",
-        "Maintenance & security monitoring"
+        t('servicesPage.wordpress.feature1'),
+        t('servicesPage.wordpress.feature2'),
+        t('servicesPage.wordpress.feature3'),
+        t('servicesPage.wordpress.feature4')
       ],
       gradient: "from-cosmic-purple-500 to-cosmic-pink-500",
       iconBg: "from-cosmic-purple-500 to-cosmic-pink-500"
     },
     {
       svgIcon: "015-smartphone",
-      title: "Mobile App Development",
-      description: "Bring your ideas to users' fingertips. We craft high-performance mobile apps for Android & iOS using React Native / Flutter.",
+      title: t('servicesPage.mobileApp.title'),
+      description: t('servicesPage.mobileApp.description'),
       features: [
-        "Cross-platform mobile apps",
-        "UI/UX design & prototyping",
-        "App publishing & maintenance", 
-        "API integration with your backend"
+        t('servicesPage.mobileApp.feature1'),
+        t('servicesPage.mobileApp.feature2'),
+        t('servicesPage.mobileApp.feature3'),
+        t('servicesPage.mobileApp.feature4')
       ],
       gradient: "from-cosmic-pink-500 to-cosmic-orange-500",
       iconBg: "from-cosmic-pink-500 to-cosmic-orange-500"
     },
     {
       svgIcon: "ai-integration",
-      title: "AI Integration & Automation",
-      description: "Boost productivity and innovation with AI-powered features integrated into your apps and websites.",
+      title: t('servicesPage.aiIntegration.title'),
+      description: t('servicesPage.aiIntegration.description'),
       features: [
-        "Chatbots & virtual assistants",
-        "AI-driven recommendations",
-        "Data analysis automation",
-        "Integration with OpenAI, Gemini, and other APIs"
+        t('servicesPage.aiIntegration.feature1'),
+        t('servicesPage.aiIntegration.feature2'),
+        t('servicesPage.aiIntegration.feature3'),
+        t('servicesPage.aiIntegration.feature4')
       ],
       gradient: "from-cosmic-cyan-400 to-cosmic-blue-500",
       iconBg: "from-cosmic-cyan-400 to-cosmic-blue-500"
     },
     {
       svgIcon: "007-cloud",
-      title: "Hosting & Cloud Services",
-      description: "End-to-end hosting setup and management — secure, fast, and scalable.",
+      title: t('servicesPage.hosting.title'),
+      description: t('servicesPage.hosting.description'),
       features: [
-        "Domain & DNS configuration",
-        "VPS setup (Contabo, Hostinger, LWS, etc.)",
-        "Deployment & CI/CD pipelines",
-        "SSL installation & server optimization"
+        t('servicesPage.hosting.feature1'),
+        t('servicesPage.hosting.feature2'),
+        t('servicesPage.hosting.feature3'),
+        t('servicesPage.hosting.feature4')
       ],
       gradient: "from-cosmic-green-500 to-cosmic-cyan-400",
       iconBg: "from-cosmic-green-500 to-cosmic-cyan-400"
     },
     {
       svgIcon: "008-ideas",
-      title: "Consulting & Strategy",
-      description: "Make the right tech decisions with expert advice. We analyze your needs and craft the most effective digital strategy.",
+      title: t('servicesPage.consulting.title'),
+      description: t('servicesPage.consulting.description'),
       features: [
-        "Project planning & architecture",
-        "Technology stack selection",
-        "Scalability & performance optimization",
-        "Cost-effective infrastructure guidance"
+        t('servicesPage.consulting.feature1'),
+        t('servicesPage.consulting.feature2'),
+        t('servicesPage.consulting.feature3'),
+        t('servicesPage.consulting.feature4')
       ],
       gradient: "from-cosmic-orange-500 to-cosmic-pink-500",
       iconBg: "from-cosmic-orange-500 to-cosmic-pink-500"
     },
     {
       svgIcon: "030-testing",
-      title: "Troubleshooting & Problem Solving",
-      description: "Quick and reliable technical support when you need it most. We identify, fix, and prevent issues across your systems.",
+      title: t('servicesPage.troubleshooting.title'),
+      description: t('servicesPage.troubleshooting.description'),
       features: [
-        "Debugging frontend & backend issues",
-        "Fixing hosting or database errors",
-        "WordPress & plugin repair",
-        "Performance optimization"
+        t('servicesPage.troubleshooting.feature1'),
+        t('servicesPage.troubleshooting.feature2'),
+        t('servicesPage.troubleshooting.feature3'),
+        t('servicesPage.troubleshooting.feature4')
       ],
       gradient: "from-cosmic-red-500 to-cosmic-orange-500",
       iconBg: "from-cosmic-red-500 to-cosmic-orange-500"
     },
     {
       svgIcon: "api-integration",
-      title: "Custom Integrations",
-      description: "Connect your tools, APIs, and services for seamless workflows.",
+      title: t('servicesPage.integrations.title'),
+      description: t('servicesPage.integrations.description'),
       features: [
-        "Payment gateways (Stripe, PayPal, GoPay…)",
-        "CRM & ERP integrations",
-        "Third-party API connections",
-        "Marketing automation tools"
+        t('servicesPage.integrations.feature1'),
+        t('servicesPage.integrations.feature2'),
+        t('servicesPage.integrations.feature3'),
+        t('servicesPage.integrations.feature4')
       ],
       gradient: "from-cosmic-purple-500 to-cosmic-blue-500",
       iconBg: "from-cosmic-purple-500 to-cosmic-blue-500"
@@ -147,7 +147,7 @@ export default function Services() {
               className="inline-flex items-center space-x-3 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 px-8 py-4 rounded-full font-semibold text-white hover:shadow-lg hover:shadow-cosmic-pink-500/30 transition-all duration-300 hover:scale-105"
             >
               <MessageCircle className="w-5 h-5" />
-              <span>Get Free Consultation</span>
+              <span>{t('servicesPage.cta.consultation')}</span>
             </a>
           </motion.div>
         </motion.div>
@@ -186,7 +186,7 @@ export default function Services() {
               <div className="space-y-3">
                 <h4 className="text-white font-semibold mb-4 flex items-center">
                   <div className="w-2 h-2 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 rounded-full mr-3"></div>
-                  Includes:
+                  {t('servicesPage.includes')}
                 </h4>
                 <div className="grid grid-cols-1 gap-3">
                   {service.features.map((feature, featureIndex) => (
@@ -219,11 +219,10 @@ export default function Services() {
           className="text-center glass rounded-3xl p-12"
         >
           <h2 className="text-4xl font-bold mb-6">
-            Ready to Start Your Next <span className="gradient-text-primary">Project</span>?
+            {t('servicesPage.bottomCta.title')} <span className="gradient-text-primary">{t('servicesPage.bottomCta.titleHighlight')}</span>?
           </h2>
           <p className="text-xl text-white/70 mb-8 max-w-3xl mx-auto">
-            Let's discuss your requirements and create a custom solution that perfectly fits your business needs. 
-            Get a free consultation and project estimate today.
+            {t('servicesPage.bottomCta.description')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
@@ -231,14 +230,14 @@ export default function Services() {
               className="inline-flex items-center space-x-3 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 px-8 py-4 rounded-full font-semibold text-white hover:shadow-lg hover:shadow-cosmic-pink-500/30 transition-all duration-300 hover:scale-105"
             >
               <MessageCircle className="w-5 h-5" />
-              <span>Start Your Project</span>
+              <span>{t('servicesPage.bottomCta.button1')}</span>
             </a>
             <a
               href="/about"
               className="inline-flex items-center space-x-3 glass px-8 py-4 rounded-full font-semibold text-white hover:shadow-lg hover:shadow-white/10 transition-all duration-300 hover:scale-105"
             >
               <Lightbulb className="w-5 h-5" />
-              <span>Learn About Us</span>
+              <span>{t('servicesPage.bottomCta.button2')}</span>
             </a>
           </div>
         </motion.div>

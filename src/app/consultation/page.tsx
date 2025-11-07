@@ -14,44 +14,44 @@ export default function Consultation() {
   const consultationTypes = [
     {
       id: 'strategy',
-      title: 'Strategy Consultation',
+      titleKey: 'consultation.types.strategy.title',
       duration: '60 minutes',
-      price: 'Free',
+      priceKey: 'consultation.types.strategy.price',
       icon: <Briefcase className="w-6 h-6" />,
-      description: 'Discuss your project goals, technical requirements, and get expert recommendations on the best approach.',
+      descKey: 'consultation.types.strategy.description',
       includes: [
-        'Project scope analysis',
-        'Technology stack recommendations',
-        'Timeline and budget estimation',
-        'Risk assessment and mitigation strategies'
+        'consultation.types.strategy.include1',
+        'consultation.types.strategy.include2',
+        'consultation.types.strategy.include3',
+        'consultation.types.strategy.include4'
       ]
     },
     {
       id: 'technical',
-      title: 'Technical Review',
+      titleKey: 'consultation.types.technical.title',
       duration: '45 minutes', 
-      price: 'Free',
+      priceKey: 'consultation.types.technical.price',
       icon: <CheckCircle className="w-6 h-6" />,
-      description: 'Review existing code, architecture, or technical challenges with our senior developers.',
+      descKey: 'consultation.types.technical.description',
       includes: [
-        'Code review and optimization suggestions',
-        'Architecture assessment',
-        'Performance improvement recommendations',
-        'Security best practices review'
+        'consultation.types.technical.include1',
+        'consultation.types.technical.include2',
+        'consultation.types.technical.include3',
+        'consultation.types.technical.include4'
       ]
     },
     {
       id: 'planning',
-      title: 'Project Planning',
+      titleKey: 'consultation.types.planning.title',
       duration: '90 minutes',
-      price: 'Free',
+      priceKey: 'consultation.types.planning.price',
       icon: <CheckCircle className="w-6 h-6" />,
-      description: 'Comprehensive project planning session to define requirements, milestones, and deliverables.',
+      descKey: 'consultation.types.planning.description',
       includes: [
-        'Detailed requirement gathering',
-        'Project roadmap creation',
-        'Resource allocation planning',
-        'Communication strategy setup'
+        'consultation.types.planning.include1',
+        'consultation.types.planning.include2',
+        'consultation.types.planning.include3',
+        'consultation.types.planning.include4'
       ]
     }
   ];
@@ -92,7 +92,7 @@ export default function Consultation() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black mb-6"
             >
-              Free <span className="gradient-text-primary">Consultation</span>
+              {t('consultation.hero.title')} <span className="gradient-text-primary">{t('consultation.hero.titleHighlight')}</span>
             </motion.h1>
 
             <motion.p
@@ -101,8 +101,7 @@ export default function Consultation() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-xl text-white/80 mb-12 leading-relaxed"
             >
-              Get expert advice and personalized recommendations for your project. 
-              Book a free consultation with our technical team and turn your ideas into reality.
+              {t('consultation.hero.subtitle')}
             </motion.p>
 
             <motion.div
@@ -113,15 +112,15 @@ export default function Consultation() {
             >
               <div className="flex items-center text-white/80">
                 <CheckCircle className="w-5 h-5 mr-2 text-green-400" />
-                100% Free
+                {t('consultation.hero.badge1')}
               </div>
               <div className="flex items-center text-white/80">
                 <Clock className="w-5 h-5 mr-2 text-cosmic-cyan-400" />
-                No Commitment
+                {t('consultation.hero.badge2')}
               </div>
               <div className="flex items-center text-white/80">
                 <User className="w-5 h-5 mr-2 text-cosmic-pink-500" />
-                Expert Guidance
+                {t('consultation.hero.badge3')}
               </div>
             </motion.div>
           </div>
@@ -138,10 +137,10 @@ export default function Consultation() {
               className="text-center mb-12"
             >
               <h2 className="text-3xl md:text-4xl font-black mb-4">
-                Choose Your <span className="gradient-text-primary">Consultation Type</span>
+                {t('consultation.chooseType.title')} <span className="gradient-text-primary">{t('consultation.chooseType.titleHighlight')}</span>
               </h2>
               <p className="text-white/70">
-                Select the consultation that best fits your needs
+                {t('consultation.chooseType.subtitle')}
               </p>
             </motion.div>
 
@@ -165,20 +164,20 @@ export default function Consultation() {
                       {type.icon}
                     </div>
                     <div className="text-right">
-                      <div className="text-2xl font-bold gradient-text-primary">{type.price}</div>
+                      <div className="text-2xl font-bold gradient-text-primary">{t(type.priceKey)}</div>
                       <div className="text-white/60 text-sm">{type.duration}</div>
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-bold mb-4">{type.title}</h3>
-                  <p className="text-white/80 mb-6 leading-relaxed">{type.description}</p>
+                  <h3 className="text-xl font-bold mb-4">{t(type.titleKey)}</h3>
+                  <p className="text-white/80 mb-6 leading-relaxed">{t(type.descKey)}</p>
 
                   <div className="space-y-3">
-                    <h4 className="font-semibold text-white mb-3">Includes:</h4>
-                    {type.includes.map((item, itemIndex) => (
+                    <h4 className="font-semibold text-white mb-3">{t('consultation.includesLabel')}:</h4>
+                    {type.includes.map((itemKey, itemIndex) => (
                       <div key={itemIndex} className="flex items-start">
                         <CheckCircle className="w-4 h-4 text-green-400 mr-3 mt-0.5 flex-shrink-0" />
-                        <span className="text-white/70 text-sm">{item}</span>
+                        <span className="text-white/70 text-sm">{t(itemKey)}</span>
                       </div>
                     ))}
                   </div>
@@ -199,36 +198,36 @@ export default function Consultation() {
               className="glass rounded-3xl p-12 text-center"
             >
               <h2 className="text-3xl md:text-4xl font-black mb-6">
-                Why Choose Our <span className="gradient-text-primary">Consultation</span>?
+                {t('consultation.whyChoose.title')} <span className="gradient-text-primary">{t('consultation.whyChoose.titleHighlight')}</span>?
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
                 <div className="text-center">
                   <div className="w-16 h-16 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
                     <User className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="font-bold mb-3">Expert Team</h3>
-                  <p className="text-white/70">Senior developers and architects with 5+ years of experience</p>
+                  <h3 className="font-bold mb-3">{t('consultation.whyChoose.reason1.title')}</h3>
+                  <p className="text-white/70">{t('consultation.whyChoose.reason1.description')}</p>
                 </div>
                 <div className="text-center">
                   <div className="w-16 h-16 bg-gradient-to-r from-cosmic-cyan-400 to-cosmic-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="font-bold mb-3">Proven Results</h3>
-                  <p className="text-white/70">50+ successful projects delivered on time and within budget</p>
+                  <h3 className="font-bold mb-3">{t('consultation.whyChoose.reason2.title')}</h3>
+                  <p className="text-white/70">{t('consultation.whyChoose.reason2.description')}</p>
                 </div>
                 <div className="text-center">
                   <div className="w-16 h-16 bg-gradient-to-r from-cosmic-purple-500 to-cosmic-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Clock className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="font-bold mb-3">Quick Response</h3>
-                  <p className="text-white/70">We respond within 24 hours and schedule consultations within 48 hours</p>
+                  <h3 className="font-bold mb-3">{t('consultation.whyChoose.reason3.title')}</h3>
+                  <p className="text-white/70">{t('consultation.whyChoose.reason3.description')}</p>
                 </div>
                 <div className="text-center">
                   <div className="w-16 h-16 bg-gradient-to-r from-cosmic-orange-500 to-cosmic-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Briefcase className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="font-bold mb-3">Comprehensive</h3>
-                  <p className="text-white/70">Full-stack expertise covering all aspects of modern software development</p>
+                  <h3 className="font-bold mb-3">{t('consultation.whyChoose.reason4.title')}</h3>
+                  <p className="text-white/70">{t('consultation.whyChoose.reason4.description')}</p>
                 </div>
               </div>
             </motion.div>
@@ -246,17 +245,17 @@ export default function Consultation() {
               className="mb-8"
             >
               <h2 className="text-2xl md:text-3xl font-bold mb-4">
-                Ready to Get Started?
+                {t('consultation.cta.title')}
               </h2>
               <p className="text-white/80 mb-8">
-                Contact us today to schedule your free consultation and discuss your project requirements.
+                {t('consultation.cta.subtitle')}
               </p>
               <a
                 href="/contact"
                 className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-cosmic-pink-500 to-cosmic-orange-500 rounded-full text-white font-bold hover:scale-105 transform transition-all duration-300 shadow-lg hover:shadow-cosmic-pink-500/25"
               >
                 <Phone className="w-5 h-5 mr-2" />
-                Contact Us
+                {t('consultation.cta.button')}
               </a>
             </motion.div>
           </div>
